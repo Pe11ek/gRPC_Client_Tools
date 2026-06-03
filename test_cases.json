@@ -1,0 +1,524 @@
+{
+  "OTP": [
+    {
+      "service": "GPIO",
+      "rpc": "SetOutput",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "alias": "FLASH_SWITCH",
+        "state": false
+      },
+      "delay_ms": 0,
+      "name": "Set Flash Switch"
+    },
+    {
+      "service": "System",
+      "rpc": "Delay",
+      "params": {
+        "delay_ms": 200
+      },
+      "delay_ms": 0,
+      "name": "Delay 200ms"
+    },
+    {
+      "service": "GPIO",
+      "rpc": "SetOutput",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "alias": "BUS_SWITCH",
+        "state": true
+      },
+      "delay_ms": 0,
+      "name": "Set Bus Switch"
+    },
+    {
+      "service": "System",
+      "rpc": "Delay",
+      "params": {
+        "delay_ms": 200
+      },
+      "delay_ms": 0,
+      "name": "Delay 200ms"
+    },
+    {
+      "service": "GPIO",
+      "rpc": "SetOutput",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "alias": "I2C_ENABLE",
+        "state": true
+      },
+      "delay_ms": 0,
+      "name": "Set I2C enable"
+    },
+    {
+      "service": "System",
+      "rpc": "Delay",
+      "params": {
+        "delay_ms": 200
+      },
+      "delay_ms": 0,
+      "name": "Delay 200ms"
+    },
+    {
+      "service": "Internal",
+      "rpc": "PSUCommand",
+      "params": {
+        "type": "ethernet",
+        "address": "192.168.2.19",
+        "port": 5025,
+        "command": "OUTPUT 1,(@3)",
+        "expected": ""
+      },
+      "delay_ms": 0,
+      "name": "Power On"
+    },
+    {
+      "service": "System",
+      "rpc": "Delay",
+      "params": {
+        "delay_ms": 5000
+      },
+      "delay_ms": 0,
+      "name": "Delay 5000ms"
+    },
+    {
+      "service": "ASICConfig",
+      "rpc": "ApplyAsicConfigure",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "target_type": "i2c",
+        "device_address": 8,
+        "file_path": "//eapac.ericsson.se/ecnnjdfs01/Public/Weihao.Ye/HawkOwl/HawkOwl_OOPS/HawkOwl_OOPS.csv"
+      },
+      "delay_ms": 0,
+      "name": "Wriet OTP"
+    },
+    {
+      "service": "System",
+      "rpc": "Delay",
+      "params": {
+        "delay_ms": 500
+      },
+      "delay_ms": 0,
+      "name": "Delay 500ms"
+    },
+    {
+      "service": "Internal",
+      "rpc": "PSUCommand",
+      "params": {
+        "type": "ethernet",
+        "address": "192.168.2.19",
+        "port": 5025,
+        "command": "OUTPUT 0,(@3)",
+        "expected": ""
+      },
+      "delay_ms": 0,
+      "name": "Power Off"
+    }
+  ],
+  "Uart Send": [
+    {
+      "name": "Uart2 Configuration",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_config uart2 -r 115200 -s 1 -w 8",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "EC RS485 Configuration",
+      "service": "Uart",
+      "rpc": "UartConfiguration",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "alias": "EI_EC_UART",
+        "baudrate": 115200,
+        "parity": "NONE",
+        "databits": 8,
+        "stopbits": 1,
+        "hardware_interface": "RS485",
+        "voltage_level": "V_3P3",
+        "uart_direction": "from DUT"
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart2 send",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_write uart2 0x72 0x65 0x74 0x6C 0x6F 0x6F 0x70",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "EC RS485 read",
+      "service": "Uart",
+      "rpc": "SelectUart",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "alias": "EI_EC_UART",
+        "uart_data": "",
+        "uart_direction": "from DUT"
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart1 Configuration",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_config uart1 -r 115200 -s 1 -w 8",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Sensor RS485 Configuration",
+      "service": "Uart",
+      "rpc": "UartConfiguration",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "alias": "EC_SENSOR_UART",
+        "baudrate": 115200,
+        "parity": "NONE",
+        "databits": 8,
+        "stopbits": 1,
+        "hardware_interface": "RS485",
+        "voltage_level": "V_3P3",
+        "uart_direction": "from DUT"
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart1 send",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_write uart1 0x72 0x65 0x74 0x6C 0x6F 0x6F 0x70",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Sensor RS485 read",
+      "service": "Uart",
+      "rpc": "SelectUart",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "alias": "EC_SENSOR_UART",
+        "uart_data": "",
+        "uart_direction": "from DUT"
+      },
+      "delay_ms": 0
+    }
+  ],
+  "Uart Receive": [
+    {
+      "name": "Uart1 Configuration",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_config uart1 -r 115200 -s 1 -w 8",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Sensor RS485 Configuration",
+      "service": "Uart",
+      "rpc": "UartConfiguration",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "alias": "EC_SENSOR_UART",
+        "baudrate": 115200,
+        "parity": "NONE",
+        "databits": 8,
+        "stopbits": 1,
+        "hardware_interface": "RS485",
+        "voltage_level": "V_3P3",
+        "uart_direction": "to DUT"
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Sensor RS485 Send",
+      "service": "Uart",
+      "rpc": "SelectUart",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "alias": "EC_SENSOR_UART",
+        "uart_data": "retloop",
+        "uart_direction": "to DUT"
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart1 Read",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_read uart1",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart1 Read",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_read uart1",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart1 Read",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_read uart1",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart1 Read",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_read uart1",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart1 Read",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_read uart1",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart1 Read",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_read uart1",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart1 Read",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_read uart1",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart2 Configuration",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_config uart2 -r 115200 -s 1 -w 8",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "EC RS485 Configuration",
+      "service": "Uart",
+      "rpc": "UartConfiguration",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "alias": "EI_EC_UART",
+        "baudrate": 115200,
+        "parity": "NONE",
+        "databits": 8,
+        "stopbits": 1,
+        "hardware_interface": "RS485",
+        "voltage_level": "V_3P3",
+        "uart_direction": "to DUT"
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "EC RS485 Send",
+      "service": "Uart",
+      "rpc": "SelectUart",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "alias": "EI_EC_UART",
+        "uart_data": "retloop",
+        "uart_direction": "to DUT"
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart2 Read",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_read uart2",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart2 Read",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_read uart2",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart2 Read",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_read uart2",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart2 Read",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_read uart2",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart2 Read",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_read uart2",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart2 Read",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_read uart2",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    },
+    {
+      "name": "Uart2 Read",
+      "service": "Telnet",
+      "rpc": "ExecuteCommand",
+      "params": {
+        "ip": "192.168.2.71",
+        "port": 3001,
+        "command": "testbox uart_read uart2",
+        "timeout": 5,
+        "wait_for_prompt": ""
+      },
+      "delay_ms": 0
+    }
+  ]
+}

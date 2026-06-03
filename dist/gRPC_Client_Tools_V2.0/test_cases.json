@@ -1,0 +1,128 @@
+{
+  "OTP": [
+    {
+      "service": "GPIO",
+      "rpc": "SetOutput",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "alias": "FLASH_SWITCH",
+        "state": false
+      },
+      "delay_ms": 0,
+      "name": "Set Flash Switch"
+    },
+    {
+      "service": "System",
+      "rpc": "Delay",
+      "params": {
+        "delay_ms": 200
+      },
+      "delay_ms": 0,
+      "name": "Delay 200ms"
+    },
+    {
+      "service": "GPIO",
+      "rpc": "SetOutput",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "alias": "BUS_SWITCH",
+        "state": true
+      },
+      "delay_ms": 0,
+      "name": "Set Bus Switch"
+    },
+    {
+      "service": "System",
+      "rpc": "Delay",
+      "params": {
+        "delay_ms": 200
+      },
+      "delay_ms": 0,
+      "name": "Delay 200ms"
+    },
+    {
+      "service": "GPIO",
+      "rpc": "SetOutput",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "alias": "I2C_ENABLE",
+        "state": true
+      },
+      "delay_ms": 0,
+      "name": "Set I2C enable"
+    },
+    {
+      "service": "System",
+      "rpc": "Delay",
+      "params": {
+        "delay_ms": 200
+      },
+      "delay_ms": 0,
+      "name": "Delay 200ms"
+    },
+    {
+      "service": "Internal",
+      "rpc": "PSUCommand",
+      "params": {
+        "type": "ethernet",
+        "address": "192.168.2.19",
+        "port": 5025,
+        "command": "OUTPUT 1,(@3)",
+        "expected": ""
+      },
+      "delay_ms": 0,
+      "name": "Power On"
+    },
+    {
+      "service": "System",
+      "rpc": "Delay",
+      "params": {
+        "delay_ms": 5000
+      },
+      "delay_ms": 0,
+      "name": "Delay 5000ms"
+    },
+    {
+      "service": "ASICConfig",
+      "rpc": "ApplyAsicConfigure",
+      "params": {
+        "server": "",
+        "device_id": "1",
+        "dut_position": 1,
+        "target_type": "i2c",
+        "device_address": 8,
+        "file_path": "//eapac.ericsson.se/ecnnjdfs01/Public/Weihao.Ye/HawkOwl/HawkOwl_OOPS/HawkOwl_OOPS.csv"
+      },
+      "delay_ms": 0,
+      "name": "Wriet OTP"
+    },
+    {
+      "service": "System",
+      "rpc": "Delay",
+      "params": {
+        "delay_ms": 500
+      },
+      "delay_ms": 0,
+      "name": "Delay 500ms"
+    },
+    {
+      "service": "Internal",
+      "rpc": "PSUCommand",
+      "params": {
+        "type": "ethernet",
+        "address": "192.168.2.19",
+        "port": 5025,
+        "command": "OUTPUT 0,(@3)",
+        "expected": ""
+      },
+      "delay_ms": 0,
+      "name": "Power Off"
+    }
+  ]
+}

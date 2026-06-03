@@ -1,0 +1,288 @@
+﻿//
+// Description.: Services providing interface to test interface board.
+// Created by..: ECSTWS
+//
+syntax = "proto3";
+
+import "status.proto";
+import "test_interface.proto";
+
+package proto.raptor2.ms.test_interface;
+
+// Remaining...
+// Display, MMI
+// FAN control, requirement unknown
+
+// Service providing configuration possibilities for test interface.
+service TestInterfaceConfigurationService {
+  // A defined HW profile, used to map signals to keep a generic interface for different types of duts.
+  rpc SetProfile(proto.raptor2.test_interface.SetProfileRequest) returns (proto.production.status.Status);
+  // Set one hardware item information, hw_name is used as a identifier.
+  rpc SetHWInfo(proto.raptor2.test_interface.SetHWInfoRequest) returns (proto.production.status.Status);
+  // Gets matching hardware informations, hw_name is used as a identifier.
+  rpc GetHWInfos(proto.raptor2.test_interface.GetHWInfoRequest) returns (proto.raptor2.test_interface.HWInfos);
+  // Gets all available software version informations, sw_name is used as a identifier.
+  rpc GetSWInfos(proto.raptor2.test_interface.GetSWInfoRequest) returns (proto.raptor2.test_interface.SWInfos);
+  // Erase HWInfo with given hardware name.
+  rpc EraseHwInfo(proto.raptor2.test_interface.EraseHWInfoRequest) returns (proto.production.status.Status);
+  // Load configuration file to test interface.
+  rpc LoadConfigurationFile(proto.raptor2.test_interface.LoadConfigFileRequest) returns (proto.production.status.Status);
+}
+
+//=============================================================
+// Uart test
+//=============================================================
+// Service providing functions for testing uart interface.
+service TestInterfaceUartService {
+  // What uart to use for communication test.
+  rpc SelectUart(proto.raptor2.test_interface.UartCommunicationRequest) returns (proto.raptor2.test_interface.UartCommunicationResponse);
+  rpc UartConfiguration(proto.raptor2.test_interface.UartCommunicationRequest) returns (proto.raptor2.test_interface.UartCommunicationResponse);
+}
+
+//=============================================================
+// TSP Uart configuration
+//=============================================================
+// Service providing functions for TSP uart interface.
+service TestInterfaceTspUartService {
+  // Method to configure the TSP uart.
+  rpc TspUartConfiguration(proto.raptor2.test_interface.TspUartConfigurationRequest) returns (proto.raptor2.test_interface.TspUartConfigurationResponse);
+}
+
+//=============================================================
+// External alarm
+//=============================================================
+// Service providing functions for testing external alarm interface.
+service TestInterfaceExternalAlarmService {
+  // Method to set the state of a selected alarm.
+  rpc SetAlarm(proto.raptor2.test_interface.ExternalAlarmRequest) returns (proto.production.status.Status);
+}
+
+//=============================================================
+// FAN
+//=============================================================
+// Service providing functions for controlling fans.
+service TestInterfaceFanControlService {
+  // Method to set the speed of a fan.
+  rpc SetFanSpeed(proto.raptor2.test_interface.SetFanSpeedRequest) returns (proto.production.status.Status);
+  // Method to read the speed of a fan.
+  rpc ReadFanSpeed(proto.raptor2.test_interface.ReadFanSpeedRequest) returns (proto.raptor2.test_interface.ReadFanSpeedResponse);
+  // Method to read the fan info.
+  rpc ReadFanInfo(proto.raptor2.test_interface.ReadFanInfoRequest) returns (proto.raptor2.test_interface.ReadFanInfoResponse);
+}
+
+//=============================================================
+// DMM
+//=============================================================
+// Service providing voltage measurement functionality.
+service TestInterfaceMeasureVoltageService {
+  // Method to perform a voltage measurement.
+  rpc MeasureVoltage(proto.raptor2.test_interface.MeasureVoltageRequest) returns (proto.raptor2.test_interface.MeasureVoltageResponse);
+}
+
+//=============================================================
+// Mode selection
+//=============================================================
+// Service providing mode selections, mode defined by profile.
+service TestInterfaceModeSelectService {
+  // Method to select a predefined mode.
+  rpc Select(proto.raptor2.test_interface.ModeSelectRequest) returns (proto.production.status.Status);
+}
+
+//=============================================================
+// User interface
+//=============================================================
+service TestInterfaceMMI {
+}
+
+//=============================================================
+// Software repository
+//=============================================================
+// Service managing boot software repository.
+service TestInterfaceSoftwareRepositoryService {
+  // Initiate images with boot software.
+  // 1. Send all SoftwareItem requests.
+  // 2. Send a SoftwareItemsFinalized message.
+  // 3. Wait for either SoftwareItemUploadRequest messages or SoftwarePreparationsDone message and act accordingly.
+  rpc InitiateBootSoftwareRequest(stream proto.raptor2.test_interface.SoftwareRequest) returns (stream proto.raptor2.test_interface.SoftwareResponse);
+  // Cleanup action when boot is finished.
+  rpc CleanupAfterBoot(proto.raptor2.test_interface.CleanupAfterBootRequest) returns (proto.production.status.Status);
+}
+
+//=============================================================
+// Dut connection
+//=============================================================
+// Service managing DUT connection functionality.
+service TestInterfaceDutConnectionService {
+  // Determines if the dut is connected to test equipment or not
+  rpc DutConnected(proto.raptor2.test_interface.DutConnectedRequest) returns (proto.raptor2.test_interface.DutConnectedResponse);
+ }
+
+//=============================================================
+// PM Bus
+//=============================================================
+// Service managing PM bus functionality.
+service TestInterfacePMBusService {
+  // Set the PM-bus control mode to selected state.
+  rpc SetControlMode(proto.raptor2.test_interface.SetPmBusControlModeRequest) returns (proto.production.status.Status);
+  // Request a load of dcdc firmware to the DUT.
+  rpc LoadDcDcFirmware(proto.raptor2.test_interface.DcDcLoadFirmwareRequest) returns (proto.production.status.Status);
+  // Set the PMBus clock frequency
+  rpc SetClockFrequency(proto.raptor2.test_interface.SetPmbusClockFreqRequest) returns (proto.raptor2.test_interface.SetPmbusClockFreqResponse);
+}
+
+//=============================================================
+// BPM
+//=============================================================
+// Service handling BPM functionality and configuration.
+service TestInterfaceBpmService {
+  // Program BPM firmware, BPM configuration or PM bus attached DC converters.
+  rpc ProgramDevice (proto.raptor2.test_interface.BpmProgrammingRequest) returns (proto.production.status.Status) {}
+  // Set BPM programming status OK.
+  rpc BpmSetStatusOK (proto.raptor2.test_interface.BpmSetStatusOKRequest) returns (proto.production.status.Status) {}
+  // Request to check that a device is responding on a certain PM bus address.
+  rpc CheckPmBusAddress (proto.raptor2.test_interface.CheckPmBusAddressRequest) returns (proto.raptor2.test_interface.CheckPmBusAddressResponse) {}
+}
+
+//=============================================================
+// ASIC Configuration 
+//=============================================================
+// Service managing ASIC configuration.
+service TestInterfaceAsicConfigurationService {
+  // Request an ASIC configuration of the DUT.
+  rpc ApplyAsicConfigure(proto.raptor2.test_interface.AsicConfigureRequest) returns (proto.production.status.Status);
+}
+
+//=============================================================
+// J-Tag Configuration 
+//=============================================================
+// Service managing J-TAG routing from interface towards DUT.
+service TestInterfaceJtagConfigurationService {
+  // Request a Jtag configuration towards the DUT.
+  rpc SetJtagConfigure(proto.raptor2.test_interface.JtagConfigureRequest) returns (proto.production.status.Status);
+}
+
+//=============================================================
+// Modem
+//=============================================================
+// Service managing modem Tx/Rx signal.
+service TestInterfaceModemService {
+  // Set up modem transmitter in test instrument(Dut as receiver).
+  rpc SetupModemTransmitter(proto.raptor2.test_interface.ModemTransmitterRequest) returns (proto.production.status.Status);
+  // Send modem string in test instrument(Dut as receiver).
+  rpc SendModemString(proto.raptor2.test_interface.ModemSendStringRequest) returns (proto.raptor2.test_interface.ModemSendStringResponse);
+  // Get modem receiver level from test instrument(Dut as transmitter).
+  rpc GetModemReceiverLevel(proto.raptor2.test_interface.ModemReceiverLevelRequest) returns (proto.raptor2.test_interface.ModemReceiverLevelResponse);
+  // Check modem message from test instrument(Dut as transmitter).
+  rpc CheckModemMessage(proto.raptor2.test_interface.CheckModemMessageRequest) returns (proto.raptor2.test_interface.CheckModemMessageResponse);
+  // Open modem port from test instrument.
+  rpc OpenModemPort(proto.raptor2.test_interface.OpenModemPortRequest) returns (proto.raptor2.test_interface.OpenModemPortResponse);
+  // Close modem port from test instrument.
+  rpc CloseModemPort(proto.raptor2.test_interface.CloseModemPortRequest) returns (proto.raptor2.test_interface.CloseModemPortResponse);
+  // Set modem attenuator in instrument.
+  rpc SetModemAttenuator(proto.raptor2.test_interface.SetModemAttenuatorRequest) returns (proto.raptor2.test_interface.SetModemAttenuatorResponse);
+}
+
+//=============================================================
+// Firmware update
+//=============================================================
+// Service managing FW update.
+service TestInterfaceFirmwareUpdateService {
+  // Perform a firmware update.
+  rpc FirmwareUpdate(stream proto.raptor2.test_interface.FirmwareUpdateRequest) returns (proto.production.status.Status);
+}
+
+//=============================================================
+// Reset button probe state
+//=============================================================
+// Service managing reset button probe.
+service TestInterfaceButtonProbeService {
+  // Perform a button probe state setting.
+  rpc SetButtonProbeState(proto.raptor2.test_interface.ButtonProbeStateRequest) returns (proto.production.status.Status);
+}
+
+//=============================================================
+// Trigger
+//=============================================================
+// Service managing trigger.
+service TestInterfaceTriggerService {
+  // Method to set state of trigger.
+  rpc SetTrigger(proto.raptor2.test_interface.TriggerStateRequest) returns (proto.production.status.Status);
+  // Method to set source of trigger.
+  rpc SetTriggerSource(proto.raptor2.test_interface.TriggerSourceRequest) returns (proto.production.status.Status);
+}
+
+//=============================================================
+// GPIO
+//=============================================================
+// Service managing GPIO.
+service TestInterfaceGPIOService {
+  // Method to set state of a GPIO configured as output.
+  rpc SetOutput(proto.raptor2.test_interface.IORequest) returns (proto.production.status.Status);
+  // Method to get state of a GPIO configured as input.
+  rpc GetInput(proto.raptor2.test_interface.IORequest) returns (proto.raptor2.test_interface.IOResponse);
+  // Method to set IO pins in safe default state.
+  rpc SetSafeDefaults(proto.raptor2.test_interface.IOSafeDefaultsRequest) returns (proto.production.status.Status);
+}
+
+//=============================================================
+// Interface status message
+//=============================================================
+// Service managing interface status message handling.
+service TestInterfaceStatusService {
+  // Determines if the DUT is connected to test equipment or not.
+  rpc GetInterfaceStatusRequest(proto.raptor2.test_interface.IfStatusRequest) returns (proto.raptor2.test_interface.IfStatusResponse);
+  }
+
+service TestInterfacePdbService {
+  // Measure leak 
+  rpc PdbMeasureLeakVin(proto.raptor2.test_interface.PdbChannelConfigurationRequest) returns (proto.raptor2.test_interface.PdbChannelConfigurationResponse);
+  // Configure Output state (turn on off channel)
+  rpc PdbConfigureOutput(proto.raptor2.test_interface.PdbOutputConfigurationRequest) returns (proto.raptor2.test_interface.PdbOutputConfigurationResponse);
+}
+
+service TestInterfacePaxService {
+  // Initialize 
+  rpc PaxInitialize(proto.raptor2.test_interface.PaxInitializeRequest) returns (proto.production.status.Status);  
+  // Measure voltage 
+  rpc PaxMeasureVoltage(proto.raptor2.test_interface.PaxMeasureVoltageRequest) returns (proto.raptor2.test_interface.PaxMeasureVoltageResponse);
+  // Measure specific voltage 
+  rpc PaxMeasureSpecificVoltage(proto.raptor2.test_interface.PaxMeasureSpecificVoltageRequest) returns (proto.raptor2.test_interface.PaxMeasureVoltageResponse);
+  // Measure temperature 
+  rpc PaxMeasureTemperature(proto.raptor2.test_interface.PaxMeasureTemperatureRequest) returns (proto.raptor2.test_interface.PaxMeasureTemperatureResponse);
+  // Set DAC range 
+  rpc PaxSetDacRange(proto.raptor2.test_interface.PaxDacRangeRequest) returns (proto.production.status.Status);
+  // Set gate voltage 
+  rpc PaxSetGateVoltage(proto.raptor2.test_interface.PaxGateVoltageRequest) returns (proto.production.status.Status);
+
+  // Set DMM 
+  rpc SwitchSetDmm(proto.raptor2.test_interface.SwitchDmmRequest) returns (proto.production.status.Status);
+  // Set VDD
+  rpc SwitchSetVdd(proto.raptor2.test_interface.SwitchVddRequest) returns (proto.production.status.Status);
+  // Set temperature
+  rpc SwitchSetTemp(proto.raptor2.test_interface.SwitchTempRequest) returns (proto.production.status.Status);
+  // Set DAC range 
+  rpc SwitchSetDacRange(proto.raptor2.test_interface.SwitchDacRangeRequest) returns (proto.production.status.Status);
+  // Set TDD
+  rpc SwitchSetTdd(proto.raptor2.test_interface.SwitchTddRequest) returns (proto.production.status.Status);
+  // Set MPA_ON
+  rpc SwitchSetMpaOn(proto.raptor2.test_interface.SwitchMpaOnRequest) returns (proto.production.status.Status);
+  // Set DC5V
+  rpc SwitchSetDc5V(proto.raptor2.test_interface.SwitchDc5VRequest) returns (proto.production.status.Status);
+  // Set DCN7V
+  rpc SwitchSetDcN7V(proto.raptor2.test_interface.SwitchDcN7VRequest) returns (proto.production.status.Status);
+  // Set DCN5V
+  rpc SwitchSetDcN5V(proto.raptor2.test_interface.SwitchDcN5VRequest) returns (proto.production.status.Status);
+  // Set PA reset
+  rpc SwitchSetPaReset(proto.raptor2.test_interface.SwitchPaResetRequest) returns (proto.production.status.Status);
+  // Set 1.8V
+  rpc SwitchSet1V8Tor(proto.raptor2.test_interface.Switch1V8TorRequest) returns (proto.production.status.Status);
+  // Set RF path
+  rpc SwitchSetRfPath(proto.raptor2.test_interface.SwitchRfPathRequest) returns (proto.production.status.Status);
+  // Set GPIO
+  rpc SetGpio(proto.raptor2.test_interface.GpioRequest) returns (proto.production.status.Status);
+  // Measure drain bias current 
+  rpc PaxMeasureDrainBiasCurrent(proto.raptor2.test_interface.PaxMeasureDrainBiasCurrentRequest) returns (proto.raptor2.test_interface.PaxMeasureDrainBiasCurrentResponse);
+  // Measure gate leakage current 
+  rpc PaxMeasureGateLeakageCurrent(proto.raptor2.test_interface.PaxMeasureGateLeakageCurrentRequest) returns (proto.raptor2.test_interface.PaxMeasureGateLeakageCurrentResponse);
+}
+

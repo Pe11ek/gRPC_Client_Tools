@@ -1,0 +1,86 @@
+﻿//
+// Description.: Contains common messages used within the Raptor2 environment.
+// Created by..: ECSNSTR
+//
+
+syntax = "proto3";
+
+import "status.proto";
+import "type.proto";
+import "enums.proto";
+import "common_enums.proto";
+import "google/protobuf/wrappers.proto";
+package proto.raptor2.common_types;
+
+/*****************************************************************************/
+/* Sub messages                                                              */
+/*****************************************************************************/
+
+// Description of carrier
+message Carrier {
+  // Carrier index
+  uint32 index = 1;
+  // RF Port carrier are exposed at.
+  uint32 rf_port = 2;
+  // Center frequency of carrier [Hz]
+  double center_frequency = 3;
+  // Type of carrier
+  proto.production.enums.CarrierType carrier_type = 4;
+  // Carrier power [dBm]
+  double power = 5;
+  // Test model.
+  proto.production.enums.TestModel test_model = 6;
+  //Polarization.
+  proto.raptor2.common_enums.Polarization polarization = 7;
+  // Digital gain of carrier
+  double digital_gain = 8;
+  // Branch id.
+  uint32 branch = 9;
+  // Defines if a Tdd setup should use static setting on the Tdd switch.
+  // This will impact which waveform files to use and also instrument settings and calculation resources.
+  google.protobuf.BoolValue use_tdd_static_mode = 10;
+}
+
+// Defines a range using start and stop fields.
+message RangeDouble {
+  // Start of range
+  double start = 1;
+  // End of range
+  double stop = 2;
+}
+
+// Relation of a BB Carrier and a Radio Carrier
+message RadioBBCarrierRelations {
+  // Baseband carrier id
+  uint32  bb_carrier_id = 1;
+  // Radio carrier id
+  uint32  radio_carrier_id = 2;
+}
+
+// Measurement responseDUT
+message MeasurementResult {
+    // Status
+    proto.production.status.Status status = 1;
+    // Unique identifier.
+    uint64 id = 2;
+    // Measurement data
+    proto.production.type.Data data = 3;
+    // References to related auxiliary data instances
+    repeated uint64 auxiliary_data_child_seqids = 4;
+}
+
+// Port
+message Port {
+  // Port name.
+  string name = 1;
+  // Polarization for this port(optional, leave it as POLARIZATION_UNSPECIFIED if not applicable)
+  proto.raptor2.common_enums.Polarization polarization = 2;
+}
+
+// Represents a network endpoint as an IP address or FQDN and a port number.
+message NetworkEndPoint {
+  // IPv4 or IPv6 address, or FQDN (fully qualified domain name).
+  string address = 1;
+  // Port number 1-65535
+  uint32 port = 2;
+}

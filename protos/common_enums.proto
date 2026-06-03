@@ -1,0 +1,963 @@
+﻿//
+// Description.: Contains common enums used within the Raptor2 environment.
+// Created by..: ECSTWS
+//
+
+syntax = "proto3";
+
+package proto.raptor2.common_enums;
+
+// Defines if a carrier is an uplink carrier or downlink carrier.
+enum CarrierDirection {
+    // Unspecified.
+    CARRIER_DIRECTION_UNSPECIFIED = 0;
+    // Uplink.
+    CARRIER_DIRECTION_UPLINK = 1;
+    // Downlink.
+    CARRIER_DIRECTION_DOWNLINK = 2;
+}
+
+// Axc slot size. Values following order used by trdc.
+enum AxcSlotSize {
+    // Unspecified.
+    AXC_SLOT_UNSPECIFIED = 0;
+    // 20 bit slot size.
+    AXC_SLOT_BIT20 = 1;
+    // 24 bit slot size.
+    AXC_SLOT_BIT24 = 2;
+    // 30 bit slot size.
+    AXC_SLOT_BIT30 = 4;
+}
+
+enum PsuMeasurement {
+    PSU_MEASUREMENT_UNSPECIFIED = 0;
+    // Measure voltage [V]
+    PSU_MEASUREMENT_VOLTAGE = 1;
+    // Measure current [A]
+    PSU_MEASUREMENT_CURRENT = 2;
+    // Measure power [W]
+    PSU_MEASUREMENT_POWER = 3;
+}
+
+// Power coupling mode.
+enum PowerCoupling {
+  // Power coupling unspecified.
+  POWER_COUPLING_UNSPECIFIED = 0;
+  // Power coupling DC.
+  POWER_COUPLING_DC = 1;
+  // Power coupling AC.
+  POWER_COUPLING_AC = 2;
+}
+
+// Specifies the mode of the resistance measurement.
+enum ResistanceMeasurementMode {
+  // Resistance measurement mode is undefined.
+  RESISTANCE_MEASUREMENT_MODE_UNSPECIFIED = 0;
+  // Resistance measurement mode is 2 wire resistance.
+  RESISTANCE_MEASUREMENT_MODE_TWO_WIRE = 1;
+  // Resistance measurement mode is 4 wire resistance (sense required).
+  RESISTANCE_MEASUREMENT_MODE_FOUR_WIRE = 2;
+}
+
+// Polarization, can be used for selecting antenna.
+enum Polarization {
+  // Default.
+  POLARIZATION_UNSPECIFIED = 0;
+  // Horizontal polarization.
+  POLARIZATION_HORIZONTAL = 1;
+  // Vertical polarization.
+  POLARIZATION_VERTICAL = 2;
+  // -45 degree angle polarization.
+  POLARIZATION_MINUS_45_DEGREE = 3;
+  // +45 degree angle polarization.
+  POLARIZATION_PLUS_45_DEGREE = 4;
+}
+
+// Connection restraint.
+enum ConnectionRestraint {
+  // Default.
+  CONNECTION_RESTRAINT_UNSPECIFIED = 0;
+  // All specified is required.
+  CONNECTION_RESTRAINT_REQUIRED = 1;
+  // One of the specified is wanted.
+  CONNECTION_RESTRAINT_ONE_OF = 2;
+}
+
+// Path characteristic.
+enum PathCharacteristic {
+  // Default.
+  PATH_CHARACTERISTIC_UNSPECIFIED = 0;
+  // Low attenuation characteristics.
+  PATH_CHARACTERISTIC_LOW_ATTENUATION = 1;
+  // High attenuation characteristics.
+  PATH_CHARACTERISTIC_HIGH_ATTENUATION = 2;
+  // High gain characteristics.
+  PATH_CHARACTERISTIC_HIGH_GAIN = 3;
+}
+
+// How the dialog was closed.
+enum DialogClosedBy {
+// Unknown reason.
+  DIALOG_CLOSED_BY_UNKNOWN = 0;
+// Operator pressed a button.
+  DIALOG_CLOSED_BY_BUTTON = 1;
+// Operator closed the dialog but not in the expected way.
+  DIALOG_CLOSED_BY_CLOSE = 2;
+// The progress-bar has run to end.
+  DIALOG_CLOSED_BY_PROGRESS_FINISHED = 3;
+}
+
+enum DialogBehaviour {
+  // Unspecified.
+  DIALOG_BEHAVIOUR_UNSPECIFIED = 0;
+  // Wait for user action like pressed buttons.
+  DIALOG_BEHAVIOUR_WAIT = 1;
+  // Return from dialog immediate and return a reference to the dialog for further control of dialog box.
+  DIALOG_BEHAVIOUR_REFERENCE = 2;
+}
+
+// A set of available modes.
+enum BootModeSelection {
+  // Default.
+  BOOT_MODE_SELECTION_UNSPECIFIED = 0;
+  // Entering internal dut boot mode, dut is booted from internal memory.
+  BOOT_MODE_SELECTION_ENTER_DUT_BOOT_MODE_INTERNAL = 1;
+  // Entering external dut boot mode, dut is booted from external memory.
+  BOOT_MODE_SELECTION_ENTER_DUT_BOOT_MODE_EXTERNAL = 2;
+}
+
+// A set of boot softwares.
+enum SoftwareType {
+  // Default.
+  SOFTWARE_TYPE_UNSPECIFIED = 0;
+  // Pboot
+  SOFTWARE_TYPE_PBOOT = 1;
+  // Uboot.
+  SOFTWARE_TYPE_UBOOT = 2;
+  // Uboot environment.
+  SOFTWARE_TYPE_UBOOT_ENV = 3;
+  // Boardparameters, pid.
+  SOFTWARE_TYPE_BOARD_PARAMETERS = 4;
+  // Factory application.
+  SOFTWARE_TYPE_FAAP = 5;
+  // Initial flash image.
+  SOFTWARE_TYPE_INITIAL_FLASH_IMAGE = 6;
+  // Slot Content Table.
+  SOFTWARE_TYPE_SLOT_CONTENT_TABLE = 7;
+  // Xcs-config.
+  SOFTWARE_TYPE_XCS_CONFIG = 8;
+  // Production parameters.
+  SOFTWARE_TYPE_PRODUCTION_PARAMETERS = 9;
+  // Trusted anchor.
+  SOFTWARE_TYPE_TRUSTED_ANCHOR = 10;
+  // Production DB;
+  SOFTWARE_TYPE_PRODUCTION_DB = 11;
+  // reserved = 12;
+  // Sboot.
+  SOFTWARE_TYPE_SBOOT = 13;
+}
+
+// Specification of possible firmware file-types.
+enum DcDcFirmwareFileType {
+  // Default.
+  DC_DC_FIRMWARE_FILE_TYPE_UNSPECIFIED = 0;
+  // Configuration parameter file.
+  DC_DC_FIRMWARE_FILE_TYPE_CONFIGURATION = 1;
+  // A binary file containing actual firmware content.
+  DC_DC_FIRMWARE_FILE_TYPE_BINARY = 2;
+}
+
+// Selectable PM-bus power controllers.
+enum DcDcFirmwareTargetType {
+  // Texas power controller.
+  DC_DC_FIRMWARE_TI_TPS54D24 = 0;
+  // Analog Devices power controller.
+  DC_DC_FIRMWARE_ADI_ADP1055 = 1;
+  // Infineon power controller.
+  DC_DC_FIRMWARE_INF_XDPE15284 = 2;
+   // Texas power controller.
+  DC_DC_FIRMWARE_TI_UCD3138128 = 3;
+}
+
+// Selectable PM-bus control modes
+enum PmBusControlMode {
+  // Default.
+  PM_BUS_CONTROL_MODE_UNSPECIFIED = 0;
+  // Normal usage mode.
+  PM_BUS_CONTROL_MODE_NORMAL = 1;
+  // Programming mode.
+  PM_BUS_CONTROL_MODE_PROGRAMMING = 2;
+}
+// PMBus clock frequency alternatives.
+enum PmBusClock {
+  // Default.
+  PM_CLOCK_FREQ_UNSPECIFIED = 0;
+  // 100 kHz speed.
+  PM_CLOCK_FREQ_100KHZ = 1;
+  // 400 kHz speed. 
+  PM_CLOCK_FREQ_400KHZ = 2;
+}
+
+// BPM (STM32) architectural configuration types.
+enum ConfigurationType {
+    // reserved.
+    RESERVED = 0;
+	// Arch configuration.
+    ARCH_CONFIGURATION = 1;
+	// First POL configuration.
+    FIRST_POL_CONFIGURATION = 2;
+	// Second POL configuration.
+    SECOND_POL_CONFIGURATION = 3;
+	// Revert to previous configuration.
+    REVERT_TO_PREVIOUS_CONFIGURATION = 4;
+	// Revert to factory configuration.
+    REVERT_TO_FACTORY_CONFIGURATION = 5;
+}
+
+// Device types related to BPM or DC-converters on PM bus.
+enum DeviceType {
+    // Undefined.
+    UNDEFINED = 0;
+	// STM32 microcontroller (BPM).
+    STM32L471 = 1;
+	// SN2207038 DC-controller (TI).
+    SN2207038 = 2;
+	// XDP700 DC-controller (Infineon).
+    XDP700 = 3;
+	// XDPP1140 DC-controller (Infineon).
+    XDPP1140 = 4;
+    // MSPM0G1507 DC-controller (TI).
+    MSPM0G1507 = 5;
+    // TPS54D24A DC-controller (TI).
+    TPS546D24A = 6;
+	// UCD3138A DC-controller (TI).
+    UCD3138A = 7;
+    // UCD3138128A DC-controller (TI).
+    UCD3138128A = 8;
+}
+
+// Selectable ASIC's to configure
+enum AsicConfigTargetType {
+    ASIC_CONFIG_TARGET_TYPE_UNSPECIFIED = 0;
+    // HawkOwl via J-TAG interface.
+    ASIC_CONFIG_TARGET_TYPE_HAWK_OWL_JTAG = 1;
+    // HawkOwl via I2C interface.
+    ASIC_CONFIG_TARGET_TYPE_HAWK_OWL_I2C = 2;
+}
+
+// I/O port direction.
+enum IODirection {
+  // Default.
+  IO_DIRECTION_UNSPECIFIED = 0;
+  // Set as input.
+  IO_DIRECTION_INPUT = 1;
+  // Set as output.
+  IO_DIRECTION_OUTPUT = 2;
+  // Set as open collector.
+  IO_DIRECTION_OPEN_COLLECTOR = 3;
+}
+
+// I/O port signal level.
+enum IOVoltageLevel {
+  // Default.
+  IO_VOLTAGE_LEVEL_UNSPECIFIED = 0;
+  // 1.8V Level.
+  IO_VOLTAGE_LEVEL_V_1P8 = 1;
+  // 3.3V Level.
+  IO_VOLTAGE_LEVEL_V_3P3 = 2;
+  // 5.0V Level.
+  IO_VOLTAGE_LEVEL_V_5P0 = 3;
+  // 9.0V Level
+  IO_VOLTAGE_LEVEL_V_9P0 = 4;
+}
+
+// J-TAG signal level.
+enum JtagVoltageLevel {
+  // Default, will result in 1.8V.
+  JTAG_VOLTAGE_LEVEL_UNSPECIFIED = 0;
+  // 1.8V Level.
+  JTAG_VOLTAGE_LEVEL_V_1P8 = 1;
+  // 3.3V Level.
+  JTAG_VOLTAGE_LEVEL_V_3P3 = 2;
+}
+
+// J-TAG routing see 1550-ROA 128 7348/1.
+enum JtagRoutePathSelection {
+  JTAG_UNSPECIFIED = 0;
+  //Default chain.
+  JTAG_DEFAULT = 1;
+  //DUT main chain.
+  JTAG_DUT_MAIN  = 2;
+  //DUT CPM chain.
+  JTAG_DUT_CPM = 3;
+  //DUT external cain.
+  JTAG_DUT_EXTERNAL = 4;
+  //DUT main + external chain.
+  JTAG_DUT_MAIN_EXT = 5;
+  //DUT CPM chain + peripheral chain.
+  JTAG_DUT_CPM_EXT = 6;
+  //QSMP JTAG emulation to DUT.
+  JTAG_QSMP_DUT = 7;
+  //QSMP JTAG emulation to TCPe connector.
+  JTAG_QSMP_EXT = 8;
+}
+
+// TSP uart port Name.
+enum UartPortName {
+  // Default.
+  UNSPECIFIED = 0;
+  // TSP main uart port.
+  DB_UART = 1;
+  // TSP optional uart port.
+  OPB_UART = 2;
+}
+
+// Uart baud-rate.
+enum UartBaudrate {
+  // Default.
+  UART_BAUDRATE_UNSPECIFIED = 0;
+  // 300 baud.
+  UART_BAUDRATE_BAUD_300 = 300;
+  // 600 baud.
+  UART_BAUDRATE_BAUD_600 = 600;
+  // 1200 baud.
+  UART_BAUDRATE_BAUD_1200 = 1200;
+  // 2400 baud.
+  UART_BAUDRATE_BAUD_2400 = 2400;
+  // 4800 baud.
+  UART_BAUDRATE_BAUD_4800 = 4800;
+  // 9600 baud.
+  UART_BAUDRATE_BAUD_9600 = 9600;
+  // 19200 baud.
+  UART_BAUDRATE_BAUD_19200 = 19200;
+  // 38400 baud.
+  UART_BAUDRATE_BAUD_38400 = 38400;
+  // 57600 baud.
+  UART_BAUDRATE_BAUD_57600 = 57600;
+  // 115200 baud.
+  UART_BAUDRATE_BAUD_115200 = 115200;
+  // 230400 baud.
+  UART_BAUDRATE_BAUD_230400 = 230400;
+  // 460800 baud.
+  UART_BAUDRATE_BAUD_460800 = 460800;
+  // 921600 baud.
+  UART_BAUDRATE_BAUD_921600 = 921600;
+}
+
+// Uart data-bits
+enum UartDatabits {
+  // Default.
+  UART_DATABITS_UNSPECIFIED = 0;
+  // Five data-bits.
+  UART_DATABITS_FIVE = 5;
+  // Six data-bits.
+  UART_DATABITS_SIX = 6;
+  // Seven data-bits.
+  UART_DATABITS_SEVEN = 7;
+  // Eight data-bits.
+  UART_DATABITS_EIGHT = 8;
+}
+
+// Uart stop-bits.
+enum UartStopbits {
+  // Default.
+  UART_STOPBITS_UNSPECIFIED = 0;
+  // One stop-bit.
+  UART_STOPBITS_ONE = 1;
+  // Two stop-bits.
+  UART_STOPBITS_TWO = 2;
+}
+
+// Uart parity
+enum UartParity {
+  // Default
+  UART_PARITY_UNSPECIFIED = 0;
+  // No parity
+  UART_PARITY_NONE = 1;
+  // Even parity
+  UART_PARITY_EVEN = 2;
+  // Odd parity
+  UART_PARITY_ODD = 3;
+  // Mark parity
+  UART_PARITY_MARK = 4;
+  // Space parity
+  UART_PARITY_SPACE = 5;
+}
+
+// Hardware interface
+enum UartHardwareInterface {
+  // Default
+  UART_HARDWARE_INTERFACE_UNSPECIFIED = 0;
+  // RS232
+  UART_HARDWARE_INTERFACE_RS232 = 1;
+  // RS485
+  UART_HARDWARE_INTERFACE_RS485 = 2;
+  // RS422
+  UART_HARDWARE_INTERFACE_RS422 = 3;
+  // TTL
+  UART_HARDWARE_INTERFACE_TTL = 4;
+}
+
+// Hardware Name
+enum UartHardwareType {
+  // Default
+  UART_HARDWARE_TYPE_UNSPECIFIED = 0;
+  // Ei EC
+  UART_HARDWARE_TYPE_DIG_EI_EC_RS485 = 1;
+  // Ald
+  UART_HARDWARE_TYPE_ALD_RS485_CHECK = 2;
+  // Fan interface
+  UART_HARDWARE_TYPE_DIG_EC_FAN_INTERFACE = 3;
+  // Dig modem
+  UART_HARDWARE_TYPE_DIG_MODEM = 4;
+}
+
+// Uart Direction
+enum UartDirection {
+  // Uart direction unspecified
+  UART_DIRECTION_UNSPECIFIED = 0;
+  // Uart direction Rx from DUT point of view
+  UART_DIRECTION_TO_DUT = 1;
+  // Uart direction Tx from DUT point of view
+  UART_DIRECTION_FROM_DUT = 2;
+}
+
+// Carrier active state
+enum CarrierState {
+  // Default.
+  CARRIER_STATE_UNSPECIFIED = 0;
+  // Carrier is active.
+  CARRIER_STATE_ACTIVE = 1;
+  // Carrier is muted.
+  CARRIER_STATE_MUTED = 2;
+}
+
+// Baseband line rate.
+enum BasebandLineRate {
+  // Default.
+  BASEBAND_LINE_RATE_UNSPECIFIED = 0;
+  // Line rate 1.2G.
+  BASEBAND_LINE_RATE_RATE1P2 = 1;
+  // Line rate 2.5G.
+  BASEBAND_LINE_RATE_RATE2P5 = 2;
+  // Line rate 4.9G.
+  BASEBAND_LINE_RATE_RATE4P9 = 3;
+  // Line rate 9.8G.
+  BASEBAND_LINE_RATE_RATE9P8 = 4;
+  // Line rate 10.1G.
+  BASEBAND_LINE_RATE_RATE10P1 = 5;
+  // Line rate 24.3G.
+  BASEBAND_LINE_RATE_RATE24p3 = 6;
+}
+
+// Baseband cpri mode.
+enum BasebandCpriMode {
+  // Default.
+  BASEBAND_CPRI_MODE_UNSPECIFIED = 0;
+  // Cpri mode primary slave.
+  BASEBAND_CPRI_MODE_PRIMARY_SLAVE = 1;
+  // Cpri mode secondary slave.
+  BASEBAND_CPRI_MODE_SECONDARY_SLAVE = 2;
+  // Cpri mode master re.
+  BASEBAND_CPRI_MODE_MASTER_RE = 3;
+  // Cpri mode master rec.
+  BASEBAND_CPRI_MODE_MASTER_REC = 4;
+}
+
+// Baseband protocol revision.
+enum BasebandProtocolRevision {
+  // Default.
+  BASEBAND_PROTOCOL_REVISION_UNSPECIFIED = 0;
+  // Protocol revision 3.
+  BASEBAND_PROTOCOL_REVISION_REV3 = 3;
+  // Protocol revision 4.
+  BASEBAND_PROTOCOL_REVISION_REV4 = 4;
+}
+// Baseband source.
+enum BasebandSource {
+// Default.
+  BASEBAND_SOURCE_UNSPECIFIED = 0;
+  // Source c1 external.
+  BASEBAND_SOURCE_C1_EXTERNAL = 1;
+  // Source rtm standalone.
+  BASEBAND_SOURCE_RTM_STANDALONE = 2;
+}
+
+// Kind of waveform file.
+enum WaveformFileKind {
+  // Default.
+  WAVEFORM_FILE_KIND_UNSPECIFIED = 0;
+  // File targeting external baseband tool like CT10/CT11/CTDU25.
+  WAVEFORM_FILE_KIND_CDL = 1;
+  // File targeting dut internal baseband.
+  WAVEFORM_FILE_KIND_RTM = 2;
+  // CPC file.
+  WAVEFORM_FILE_KIND_CPC = 3;
+  // File containing pure I/Q samples.
+  WAVEFORM_FILE_KIND_IQ = 4;
+  // Meta data files, normally json and mat.
+  WAVEFORM_FILE_KIND_META = 5;
+}
+
+// Where this signal is suitable to use.
+enum WaveformUsage {
+  // Default.
+  WAVEFORM_USAGE_UNSPECIFIED = 0;
+  // Downlink (TX).
+  WAVEFORM_USAGE_DOWNLINK = 1;
+  // Uplink (RX).
+  WAVEFORM_USAGE_UPLINK = 2;
+  // Calibration.
+  WAVEFORM_USAGE_CALIBRATION = 3;
+  // Performance.
+  WAVEFORM_USAGE_PERFORMANCE = 4;
+  // Ops (OrtogonalParallelSignal).
+  WAVEFORM_USAGE_OPS = 5;
+  // PSAT.
+  WAVEFORM_USAGE_PSAT = 6;
+  // Evm.
+  WAVEFORM_USAGE_EVM = 7;
+  // Phase.
+  WAVEFORM_USAGE_PHASE = 8;
+  // Output power.
+  WAVEFORM_USAGE_OUTPUT_POWER = 9;
+  // Aclr.
+  WAVEFORM_USAGE_ACLR = 10;
+  // Obue.
+  WAVEFORM_USAGE_OBUE = 11;
+  // Modulation spectrum.
+  WAVEFORM_USAGE_MODULATION_SPECTRUM = 12;
+  // Switch spectrum.
+  WAVEFORM_USAGE_SWITCH_SPECTRUM = 13;
+  // SBPS.
+  WAVEFORM_USAGE_SBPS = 14;
+  // IM GSM.
+  WAVEFORM_USAGE_IM_GSM = 15;
+  // BEM.
+  WAVEFORM_USAGE_BEM = 16;
+  // Power consumption
+  WAVEFORM_USAGE_CONSUMPTION = 17;
+  // Power consumption energy meter
+  WAVEFORM_USAGE_ENERGY_METER = 18;
+  // Power consumption hcps
+  WAVEFORM_USAGE_HCPS = 19;
+  // Dpd check.
+  WAVEFORM_USAGE_DPD_CHECK = 20;
+  // Emca allocation.
+  WAVEFORM_USAGE_EMCA_ALLOCATION = 21;
+}
+
+// Frequency range.
+enum RadioFrequencyRange {
+  // Default.
+  RADIO_FREQUENCY_RANGE_UNSPECIFIED = 0;
+  // Frequency range < 8GHz.
+  RADIO_FREQUENCY_RANGE_FR1 = 1;
+  // Frequency range > 24GHz.
+  RADIO_FREQUENCY_RANGE_FR2 = 2;
+}
+
+// Sub carrier spacing, valid for NR signal.
+enum SubCarrierSpacing {
+  // Default.
+  SUB_CARRIER_SPACING_UNSPECIFIED = 0;
+  // Sub-carrier spacing 15kHz.
+  SUB_CARRIER_SPACING_SPACING_15KHZ = 1;
+  // Sub-carrier spacing 30kHz.
+  SUB_CARRIER_SPACING_SPACING_30KHZ = 2;
+  // Sub-carrier spacing 60kHz.
+  SUB_CARRIER_SPACING_SPACING_60KHZ = 3;
+  // Sub-carrier spacing 120kHz.
+  SUB_CARRIER_SPACING_SPACING_120KHZ = 4;
+}
+
+// Slot format, valid for NR signal, https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/15.07.00_60/ts_138213v150700p.pdf Table 11.1.1-1, page 90.
+enum SlotFormat {
+  // Default.
+  SLOT_FORMAT_UNSPECIFIED = 0;
+  // Slot format UDC1.
+  // TDD Static
+  SLOT_FORMAT_UDC1 = 1;
+  // Slot format UDC2.
+  SLOT_FORMAT_UDC2 = 2;
+  // Slot format UDC3.
+  SLOT_FORMAT_UDC3 = 3;
+  // Slot format UDC4.
+  SLOT_FORMAT_UDC4 = 4;
+  // Slot format UDC5.
+  // Selected slot format for NR TDD
+  SLOT_FORMAT_UDC5 = 5;
+  // Slot format UDC27.
+  // Selected slot format for LTE TDD
+  SLOT_FORMAT_UDC27 = 27;
+}
+
+// Button probe state.
+enum ButtonProbeState {
+  // Default.
+  BUTTON_PROBE_STATE_UNSPECIFIED = 0;
+  // Button push.
+  BUTTON_PROBE_STATE_PUSH = 1;
+  // Button release.
+  BUTTON_PROBE_STATE_RELEASE = 2;
+}
+
+// Button probe type.
+enum ButtonProbeType {
+  // Default.
+  BUTTON_PROBE_TYPE_UNSPECIFIED = 0;
+  // Reset button.
+  BUTTON_PROBE_TYPE_RESET = 1;
+}
+
+// Radio access technology.
+enum RadioAccessTechnology
+{
+  // Default.
+  RADIO_ACCESS_TECHNOLOGY_UNSPECIFIED = 0;
+  // Continuous wave signal
+  RADIO_ACCESS_TECHNOLOGY_CW = 1;
+  // LTE Frequency Division Duplexing
+  RADIO_ACCESS_TECHNOLOGY_LTE_FDD = 2;
+  // LTE Time Division Duplexing
+  RADIO_ACCESS_TECHNOLOGY_LTE_TDD = 3;
+  // NR Frequency Division Duplexing
+  RADIO_ACCESS_TECHNOLOGY_NR_FDD = 4;
+  // NR Time Division Duplexing
+  RADIO_ACCESS_TECHNOLOGY_NR_TDD = 5;
+  // WCDMA.
+  RADIO_ACCESS_TECHNOLOGY_WCDMA = 6;
+  // GSM
+  RADIO_ACCESS_TECHNOLOGY_GSM = 7;
+}
+
+// Specifies automation test position.
+enum AutomationTestPosition {
+  // Undefined state.
+  AUTOMATION_TEST_POSITION_UNSPECIFIED = 0;
+  // DUT is in position 1, this is equal to normal test position, for simple fixtures this will be the only available position.
+  // For board test drawer fixtures this is the only test position.
+  AUTOMATION_TEST_POSITION_POSITION_1 = 1;
+  // DUT is in position 2, for more advanced fixtures this will have different meaning.
+  // For midband OTA this will indicate attached to chamber ready for RF testing.
+  AUTOMATION_TEST_POSITION_POSITION_2 = 2;
+  // DUT is in position 3, for more advanced fixtures this will have different meaning.
+  // For midband OTA this will indicate DUT is vertical in the start position.
+  AUTOMATION_TEST_POSITION_POSITION_3 = 3;
+}
+
+enum TestFixtureAntenna {
+  // Undefined state, default.
+  TEST_FIXTURE_ANTENNA_UNSPECIFIED = 0;
+  // The antenna in calibration dut.
+  TEST_FIXTURE_ANTENNA_CALDUT = 1;
+}
+
+// Specifies the network analyzer display format type.
+enum NetworkAnalyzerDisplayFormatType {
+    // Undefined display format type.
+    NETWORK_ANALYZER_DISPLAY_FORMAT_TYPE_UNSPECIFIED = 0;
+    // LogMag.
+    NETWORK_ANALYZER_DISPLAY_FORMAT_TYPE_LOG_MAG = 1;
+    // Phase.
+    NETWORK_ANALYZER_DISPLAY_FORMAT_TYPE_PHASE = 2;
+    // UnwrappedPhase.
+    NETWORK_ANALYZER_DISPLAY_FORMAT_TYPE_UNWRAPPED_PHASE = 3;
+    // GroupDelay.
+    NETWORK_ANALYZER_DISPLAY_FORMAT_TYPE_GROUP_DELAY = 4;
+    // SmithChart.
+    NETWORK_ANALYZER_DISPLAY_FORMAT_TYPE_SMITH_CHART = 5;
+    // InverseSmithChart.
+    NETWORK_ANALYZER_DISPLAY_FORMAT_TYPE_INVERSE_SMITH_CHART = 6;
+    // Polar.
+    NETWORK_ANALYZER_DISPLAY_FORMAT_TYPE_POLAR = 7;
+    // LinearMag.
+    NETWORK_ANALYZER_DISPLAY_FORMAT_TYPE_LINEAR_MAG = 8;
+    // SWR.
+    NETWORK_ANALYZER_DISPLAY_FORMAT_TYPE_S_W_R = 9;
+    // Real.
+    NETWORK_ANALYZER_DISPLAY_FORMAT_TYPE_REAL = 10;
+    // Imaginary.
+    NETWORK_ANALYZER_DISPLAY_FORMAT_TYPE_IMAGINARY = 11;
+    // Kelvin.
+    NETWORK_ANALYZER_DISPLAY_FORMAT_TYPE_KELVIN = 12;
+    // Fahrenheit.
+    NETWORK_ANALYZER_DISPLAY_FORMAT_TYPE_FAHRENHEIT = 13;
+    // Celsius.
+    NETWORK_ANALYZER_DISPLAY_FORMAT_TYPE_CELSIUS = 14;
+}
+
+// Network analyzer measurement type.
+enum NetworkAnalyzerMeasurementType {
+    // Undefined measurement type, default.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_UNSPECIFIED = 0;
+    // S11.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S11 = 1;
+    // S12.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S12 = 2;
+    // S13.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S13 = 3;
+    // S14.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S14 = 4;
+    // S21.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S21 = 5;
+    // S22.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S22 = 6;
+    // S23.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S23 = 7;
+    // S24.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S24 = 8;
+    // S31.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S31 = 9;
+    // S32.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S32 = 10;
+    // S33.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S33 = 11;
+    // S34.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S34 = 12;
+    // S41.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S41 = 13;
+    // S42.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S42 = 14;
+    // S43.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S43 = 15;
+    // S44.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_S44 = 16;
+    // A_1.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_A_1 = 17;
+    // A_2.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_A_2 = 18;
+    // B_1.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_B_1 = 19;
+    // B_2.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_B_2 = 20;
+    // R1_1.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_R1_1 = 21;
+    // R1_2.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_R1_2 = 22;
+    // R2_1.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_R2_1 = 23;
+    // R2_2.
+    NETWORK_ANALYZER_MEASUREMENT_TYPE_R2_2 = 24;
+}
+
+// Specifies the connector type of ECAL-module.
+enum RFConnectorType {
+    // Undefined connector type.
+    RF_CONNECTOR_TYPE_UNSPECIFIED = 0;
+    // The connector is of male N type (50 ohm).
+    RF_CONNECTOR_TYPE_MALE_N = 1;
+    // The connector is of female N type (50 ohm).
+    RF_CONNECTOR_TYPE_FEMALE_N = 2;
+    // The connector is of male 2.4mm type.
+    RF_CONNECTOR_TYPE_MALE2P4 = 3;
+    // The connector is of female 2.4mm type.
+    RF_CONNECTOR_TYPE_FEMALE2P4 = 4;
+    // The connector is of male 2.92mm type.
+    RF_CONNECTOR_TYPE_MALE2P92 = 5;
+    // The connector is of female 2.92mm type.
+    RF_CONNECTOR_TYPE_FEMALE2P92 = 6;
+    // The connector is of male 3.5mm type.
+    RF_CONNECTOR_TYPE_MALE3P5 = 7;
+    // The connector is of female 3.5mm type.
+    RF_CONNECTOR_TYPE_FEMALE3P5 = 8;
+    // The connector is of male 7-16 type.
+    RF_CONNECTOR_TYPE_MALE7_16 = 9;
+    // The connector is of female 7-16 type.
+    RF_CONNECTOR_TYPE_FEMALE7_16 = 10;
+    // The connector is of male 4.3-10 type (Kenya).
+    RF_CONNECTOR_TYPE_MALE4P3_10 = 11;
+    // The connector is of female 4.3-10 type (Kenya).
+    RF_CONNECTOR_TYPE_FEMALE4P3_10 = 12;
+}
+
+enum ExternalAlarmState {
+  // Undefined state, default.
+  EXTERNAL_ALARM_STATE_UNSPECIFIED = 0;
+  // Active state.
+  EXTERNAL_ALARM_STATE_ACTIVE = 1;
+  // Inactive state.
+  EXTERNAL_ALARM_STATE_INACTIVE = 2;
+}
+
+enum TriggerState {
+    // Undefined state, default.
+    TRIGGER_STATE_UNSPECIFIED = 0;
+    // Enabled state.
+    TRIGGER_STATE_ENABLED = 1;
+    // Disabled state.
+    TRIGGER_STATE_DISABLED = 2;
+}
+
+// Any type of measurement that can be performed.
+enum Measurement {
+  // Unspecified, shal lnot be used.
+  MEASUREMENT_UNSPECIFIED = 0;
+  // Output power.
+  MEASUREMENT_OUTPUT_POWER = 1;
+  // Evm.
+  MEASUREMENT_EVM = 2;
+  // Aclr.
+  MEASUREMENT_ACLR = 3;
+  // Obue.
+  MEASUREMENT_OBUE = 4;
+  // Bem.
+  MEASUREMENT_BEM = 5;
+  // Spurious emission.
+  MEASUREMENT_SPURIOUS_EMISSION = 6;
+  // IM Gsm.
+  MEASUREMENT_IM_GSM = 7;
+  // Ant cal.
+  MEASUREMENT_ANT_CAL = 8;
+  // Phase characerization.
+  MEASUREMENT_PHASE_CHARACTERIZATION = 9;
+  // Return loss.
+  MEASUREMENT_RETURN_LOSS = 10;
+  // Consumption
+  MEASUREMENT_CONSUMPTION = 11;
+  // Dpd check
+  MEASUREMENT_DPD_CHECK = 12;
+  // Gsm swicth spectra.
+  MEASUREMENT_SWITCH_SPECTRUM_GSM = 13;
+  // Gsm mod spectra.
+  MEASUREMENT_MOD_SPECTRUM_GSM = 14;
+  // Passive intermodulation
+  MEASUREMENT_PIM = 15;
+  // Frequency error.
+  MEASUREMENT_FREQUENCY_ERROR = 16;
+  //Emca allocation check
+  MEASUREMENT_EmcaAllocation = 17;
+
+}
+
+enum ExerciseIntervalMode {
+    // Undefined state, default.
+    EXERCISE_INTERVAL_MODE_UNSPECIFIED = 0;
+    // Exercise switches when time interval expired.
+    EXERCISE_INTERVAL_MODE_EXPIRED = 1;
+    // Exercise switches now regardless of time interval.
+    EXERCISE_INTERVAL_MODE_FORCED = 2;
+}
+
+enum PdbChannel {
+  // Undefined channel, default.
+  PDB_CHANNEL_UNSPECIFIED = 0;
+  // Channel A.
+  PDB_CHANNEL_A = 1;
+  // Channel B.
+  PDB_CHANNEL_B = 2;
+}
+
+enum PaxAdc {
+  // Undefined ADC, default.
+  PAX_ADC_UNSPECIFIED = 0;
+  // ADC 0.
+  PAX_ADC0 = 100;   // Start at 100 since 0 is taken by UNSPECIFIED
+  // ADC 1.
+  PAX_ADC1 = 101;
+  // ADC 2.
+  PAX_ADC2 = 102;
+  // ADC 3.
+  PAX_ADC3 = 103;
+  // ADC 4.
+  PAX_ADC4 = 104;
+  // ADC 5.
+  PAX_ADC5 = 105;
+  // ADC 6.
+  PAX_ADC6 = 106;
+  // ADC 7.
+  PAX_ADC7 = 107;
+  // ADC 8.
+  PAX_ADC8 = 108;
+  // ADC 9.
+  PAX_ADC9 = 109;
+  // ADC 10.
+  PAX_ADC10 = 110;
+  // ADC 11.
+  PAX_ADC11 = 111;
+  // ADC 12.
+  PAX_ADC12 = 112;
+  // ADC 13.
+  PAX_ADC13 = 113;
+  // ADC 14.
+  PAX_ADC14 = 114;
+  // ADC 15.
+  PAX_ADC15 = 115;
+}
+
+enum PaxDacRange {
+  // Undefined channel, default.
+  PAX_DAC_RANGE_UNSPECIFIED = 0;
+  // LDMOS.
+  PAX_DAC_RANGE_LDMOS = 1;
+  // GAN.
+  PAX_DAC_RANGE_GAN = 2;
+}
+enum PaxTransistor {
+  // Undefined transistor, default.
+  PAX_TRANSISTOR_UNSPECIFIED = 0;
+  // DPA0.
+  PAX_TRANSISTOR_DPA0 = 1;
+  // DPA1.
+  PAX_TRANSISTOR_DPA1 = 2;
+  // MPA0.
+  PAX_TRANSISTOR_MPA0 = 3;
+  // MPA1.
+  PAX_TRANSISTOR_MPA1 = 4;
+  // MPA2.
+  PAX_TRANSISTOR_MPA2 = 5;
+  // MPA3.
+  PAX_TRANSISTOR_MPA3 = 6;
+  // MPA4.
+  PAX_TRANSISTOR_MPA4 = 7;
+  // MPA5.
+  PAX_TRANSISTOR_MPA5 = 8;
+  // MPA6.
+  PAX_TRANSISTOR_MPA6 = 9;
+  // MPA7.
+  PAX_TRANSISTOR_MPA7 = 10;
+  // DPA2.
+  PAX_TRANSISTOR_DPA2 = 11;
+  // DPA3.
+  PAX_TRANSISTOR_DPA3 = 12;
+  // DPA4.
+  PAX_TRANSISTOR_DPA4 = 13;
+  // DPA5.
+  PAX_TRANSISTOR_DPA5 = 14;
+  // DPA6.
+  PAX_TRANSISTOR_DPA6 = 15;
+  // DPA7.
+  PAX_TRANSISTOR_DPA7 = 16;
+}
+enum SwitchState {
+  // Undefined state, default.
+  SWITCH_STATE_UNSPECIFIED = 0;
+  // OFF.
+  SWITCH_STATE_OFF = 1;
+  // ON.
+  SWITCH_STATE_ON = 2;
+}
+enum SwitchRfPath {
+  // Undefined path, default.
+  SWITCH_RF_PATH_UNSPECIFIED = 0;
+  // RX.
+  SWITCH_RF_PATH_RX = 1;
+  // TOR.
+  SWITCH_RF_PATH_TOR = 2;
+}
+enum GpioLevel {
+  // Undefined level, default.
+  GPIO_LEVEL_UNSPECIFIED = 0;
+  // HIGH.
+  GPIO_LEVEL_HI = 1;
+  // LOW.
+  GPIO_LEVEL_LO = 2;
+}
+enum Gpio {
+  // Undefined level, default.
+  GPIO_UNSPECIFIED = 0;
+  // TDD_A_EN.
+  GPIO_TDD_A_EN = 26;
+  // TDD_B_EN.
+  GPIO_TDD_B_EN = 27;
+}

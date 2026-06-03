@@ -1,0 +1,580 @@
+// This file includes common proto/production enums
+
+syntax = "proto3";
+
+package proto.production.enums;
+
+enum FactoryCode {
+    FACTORY_CODE_UNSPECIFIED = 0;
+    FACTORY_CODE_A23 = 1;             // ESS Borås
+    FACTORY_CODE_A40 = 2;             // ESS Kista
+    FACTORY_CODE_AE5 = 3;             // ESS Kumla
+    FACTORY_CODE_B07 = 4;             // ESS Sao Jose dos Campos
+    FACTORY_CODE_BD4 = 5;             // RC Kuala Lumpur
+    FACTORY_CODE_C43 = 6;             // ESH Dubai
+    FACTORY_CODE_CB4 = 7;             // ESS Nanjing
+    FACTORY_CODE_CB6 = 8;             // Flex Jiading Shanghai
+    FACTORY_CODE_CB7 = 9;             // RC Guangzhou
+    FACTORY_CODE_CC4 = 10;            // ESS Tallinn
+    FACTORY_CODE_CD3 = 11;            // Jabil Wuxi
+    FACTORY_CODE_CE8 = 12;            // EDC Borås (SPEED)
+    FACTORY_CODE_CF8 = 13;            // Jabil Guadalajara
+    FACTORY_CODE_CH4 = 14;            // ESS Guadalajara
+    FACTORY_CODE_CN3 = 15;            // Jabil Pune
+    FACTORY_CODE_CQ5 = 16;            // RC Syntronic Jakarta
+    FACTORY_CODE_CR9 = 17;            // Jabil Tiszaujvaros
+    FACTORY_CODE_D24 = 18;            // Kathrein Timisoara
+    FACTORY_CODE_D33 = 19;            // RC Flex Budapest
+    FACTORY_CODE_DH8 = 20;            // Flex Penang
+    FACTORY_CODE_DL6 = 21;            // ESH Pune
+    FACTORY_CODE_DW6 = 22;            // Flex Supply Hub Turkey
+    FACTORY_CODE_DV9 = 23;            // Celestica Song Shan Lake
+    FACTORY_CODE_DZ6 = 24;            // ESH Nanjing
+    FACTORY_CODE_EA2 = 25;            // ESS Plano (SMART FACTORY)
+    FACTORY_CODE_MC0 = 26;            // Jabil JCC Marcianise
+    FACTORY_CODE_TD3 = 27;            // Flex Suzhou
+    FACTORY_CODE_TM3 = 28;            // Kathrein Rosenheim
+    FACTORY_CODE_TU8 = 29;            // Flex Tczew
+    FACTORY_CODE_U05 = 30;            // RC Dallas
+    FACTORY_CODE_DY3 = 31;            // ACE Vietnam
+    FACTORY_CODE_F19 = 32;            // Syntronic Romania RC
+    FACTORY_CODE_E20 = 33;            // Luxshare Technology Suzhou
+}
+
+// Test category - A unit can be tested in different settings. This enum lists those settings according to
+// CXP 903 8327/1, R2K (1553-, Rev-Z).
+enum TestCategory {
+  TEST_CATEGORY_UNSPECIFIED = 0;                     // Never use this
+
+    // Filter Units
+    TEST_CATEGORY_FILTER_CALIB_TEST = 10;              // Calibration Filter / Self Test /IM, S-parameter validation
+    TEST_CATEGORY_FILTER_SANITY_CHECK_TEST = 11;       // Sanity check
+    TEST_CATEGORY_FILTER_TUNING_TEST_1 = 12;           // 1st Tuning Test
+    TEST_CATEGORY_FILTER_TUNING_TEST_2 = 13;           // 2nd Tuning Test
+    TEST_CATEGORY_FILTER_TUNING_TEST_3 = 14;           // 3rd Tuning Test
+    TEST_CATEGORY_FILTER_IM_TEST = 15;                 // FU IM Test
+    TEST_CATEGORY_FILTER_VSWR_TEST = 16;               // FU VSWR Test
+    TEST_CATEGORY_FILTER_FINAL_TEST_1 = 17;            // 1st Final Test
+    TEST_CATEGORY_FILTER_FINAL_TEST_2 = 18;            // 2nd Final Test
+    TEST_CATEGORY_FILTER_PIM_TEST_1 = 19;              // 1st PIM test
+    TEST_CATEGORY_FILTER_PIM_TEST_2 = 20;              // 2nd PIM test
+    TEST_CATEGORY_FILTER_COMPONENTS_TEST = 21;         // FU Sub Unit Test
+    TEST_CATEGORY_FILTER_SCREENING_TEST = 22;          // Screening Test
+    TEST_CATEGORY_FILTER_ADDITIONAL_TEST = 23;         // Temporary test
+    TEST_CATEGORY_FILTER_ALT_TEST = 100;               // Air Leakage Test
+
+    // Radio Module incl. 5G Radio
+    TEST_CATEGORY_RADIO_CALIB_TEST = 24;              // Calibration/Validation Test Station
+    TEST_CATEGORY_RADIO_BOARD_TEST = 25;              // SMA PCB Test
+    TEST_CATEGORY_RADIO_PRE_UNIT_TEST = 26;           // Radio Sub/Half Unit Test
+    TEST_CATEGORY_RADIO_UNIT_TEST = 27;               // (R)RUX Classic Radio Module Test
+    TEST_CATEGORY_RADIO_PIM_TEST = 28;                // Passive Inter Modulation Unit Test
+    TEST_CATEGORY_RADIO_ALT_TEST = 29;                // Air Leakage Test
+    TEST_CATEGORY_RADIO_QAT_TEST = 30;                // Quality Assurance Test
+    TEST_CATEGORY_RADIO_OTA_TEST = 31;                // Over the Air Test
+    TEST_CATEGORY_RADIO_EXT_THERMAL_TEST = 32;        // Burn In Test
+
+    TEST_CATEGORY_RADIO_ASSEMBLY_TEST = 33;           // Assembly Test. Antenna+TRX/MB+PSB+Filter
+    TEST_CATEGORY_RADIO_EXTENDED_TEST = 34;           // Extended Test
+    TEST_CATEGORY_RADIO_TEMPERATURE_TEST = 35;        // Temperature tables creation / Temperature chamber
+    TEST_CATEGORY_RADIO_TRSH_TEST = 36;               // AOI, X-Ray, ASA/FP, ICT/BB, Debugging, Troubleshooting Test, AVT
+    TEST_CATEGORY_RADIO_LAT_TEST = 37;                // Log analyzer test
+    TEST_CATEGORY_RADIO_ADDITIONAL_TEST = 38;         // Temporary, provisional, additional, other not defined test system
+    TEST_CATEGORY_RADIO_PRE_REPAIR_TEST = 39;         // PRTT
+    TEST_CATEGORY_RADIO_PERF_TEST = 40;               // Performance test without calibration after Burn-in test
+    TEST_CATEGORY_RADIO_LTT_TEST = 41;                // LTT Long-Term Test
+    TEST_CATEGORY_RADIO_STEP1_SCREENING_TEST = 42;    // Step1 screening Test, (EagleOwl screening)
+    TEST_CATEGORY_RADIO_STEP2_SCREENING_TEST = 43;    // Step2 screening Test, reserved for other screening test
+
+    TEST_CATEGORY_RADIO_TX_TEST = 200;                // Newton Tx
+    TEST_CATEGORY_RADIO_RX_TEST = 201;                // Newton Rx & Digital & DVSWR
+
+    TEST_CATEGORY_RADIO_PERF_TX_TEST = 210;           // TX Performance test without calibration after Burn-in test
+    TEST_CATEGORY_RADIO_PERF_RX_TEST = 211;           // RX Performance test without calibration after Burn-in test
+    TEST_CATEGORY_RADIO_PERF_PIM_TEST = 212;          // PIM Performance test without calibration after Burn-in test
+    TEST_CATEGORY_RADIO_TRSH_TX_TEST = 213;           // TX Repair, Debugging, Troubleshooting, AVT test
+    TEST_CATEGORY_RADIO_TRSH_RX_TEST = 214;           // RX Repair, Debugging, Troubleshooting, AVT test
+    TEST_CATEGORY_RADIO_ATT = 215;                    // Radio ATT (Alarm Temperature Test)
+    TEST_CATEGORY_RADIO_BOARD_LOOP_TEST = 221;        // Perform board test with PVT candidate test system for each test step & each DUT respectively by scanning DUT SN according to repeat times requirement.
+    TEST_CATEGORY_RADIO_OTA_LOOP_TEST = 222;          // Perform OTA test with PVT candidate test system for each test step & each DUT respectively by scanning DUT SN according to repeat times requirement.
+    TEST_CATEGORY_RADIO_PRE_UNIT_LOOP_TEST = 223;     // Perform Pre-Unit  test with PVT candidate test system for each test step & each DUT respectively by scanning DUT SN according to repeat times requirement.
+    TEST_CATEGORY_RADIO_PIM_LOOP_TEST = 224;          // Perform UNIT PIM test with PVT candidate test system for each test step & each DUT respectively by scanning DUT SN according to repeat times requirement.
+    TEST_CATEGORY_RADIO_TX_LOOP_TEST = 225;           // Perform TX test with PVT candidate test system for each test step & each DUT respectively by scanning DUT SN according to repeat times requirement.
+    TEST_CATEGORY_RADIO_RX_LOOP_TEST = 226;           // Perform RX test with PVT candidate test system for each test step & each DUT respectively by scanning DUT SN according to repeat times requirement.
+
+    // Digital Module:
+    TEST_CATEGORY_CORE_SELF_TEST = 44;                // Test Equipment self test
+    TEST_CATEGORY_CORE_BOARD_TEST = 45;               // Structure test (Saturnus, IB4, ...)
+    TEST_CATEGORY_CORE_UNIT_FUNCTION_TEST = 46;       // Bladerunner basic test
+    TEST_CATEGORY_CORE_EXTENDED_TEST = 47;            // Bladerunner extended test (traffic, memory, ...)
+    TEST_CATEGORY_CORE_NODE_TEST = 48;                // Node HW+Config+application test
+
+    TEST_CATEGORY_CORE_SSR_ID_PROGRAMMING = 400;                    // ID Programing
+    TEST_CATEGORY_CORE_SSR_FUNC_VERIFICATION_TEST = 401;            // Functional Verificaiton Test
+    TEST_CATEGORY_CORE_SSR_ENVIRONMENTAL_STRESS_TEST = 402;         // Environmental Stress Test
+    TEST_CATEGORY_CORE_SSR_CHASSIS_INTEGRATION_TEST = 403;          // Chassis Intergration Test
+    TEST_CATEGORY_CORE_SSR_BURN_IN_TEST = 404;                      // Burn In Test
+    TEST_CATEGORY_CORE_SSR_CTO = 405;                               // CTO Test
+    TEST_CATEGORY_CORE_SSR_OUT_OF_SERVICE_DIAGNOSTICS_TEST = 406;   // Out of Service Diagnostic test
+    TEST_CATEGORY_CORE_SSR_HI_POT_INTERNAL_TEST = 407;              // Hi-Pot Internal Test
+    TEST_CATEGORY_CORE_SSR_HI_POT_EXTERNAL_TEST = 408;              // Hi-Pot External Test
+
+    // Digital Module
+    TEST_CATEGORY_DIGITAL_SELF_TEST = 54;             // Baseband Test Equipment self test
+    TEST_CATEGORY_DIGITAL_CALIBRATION_TEST = 55;      // Baseband Test Equipment calibration test
+    TEST_CATEGORY_DIGITAL_UNIT_TEST = 56;             // Baseband  module test
+    TEST_CATEGORY_DIGITAL_REPAIR_TEST = 57;           // Baseband module repair test
+    TEST_CATEGORY_DIGITAL_ALT_TEST = 58;              // Baseband Air Leakage Test
+    TEST_CATEGORY_DIGITAL_ROA_TEST = 59;               // Baseband Board Test
+    TEST_CATEGORY_DIGITAL_COMPONENT_TEST = 60;        // Baseband Component Level Quality Test
+    TEST_CATEGORY_DIGITAL_SAMPLE_BASE_TEST = 61;      // Baseband Sample Base Test
+
+    TEST_CATEGORY_DIGITAL_OCXO_TEST = 500;                   // Baseband OCXO Extended Test
+    TEST_CATEGORY_DIGITAL_TEMPERATURE_ROBUSTNESS_TEST = 501; // Baseband Temperature Robustness Extended Test
+    TEST_CATEGORY_DIGITAL_FAN_TEST = 502;                    // Baseband Fan-unit Extended Test
+    TEST_CATEGORY_DIGITAL_START_UP_TEST = 503;               // Baseband Start-up Extended Test
+    TEST_CATEGORY_DIGITAL_CWT_TEST = 504;                    // Baseband CwT Extended Test
+    TEST_CATEGORY_DIGITAL_HATCH_LED_TEST = 505;              // Baseband Hatch Alarm and Light Guide Extended Test
+
+    // Microwave:
+    TEST_CATEGORY_MICROWAVE_BOARD_TEST = 600;                  // MINI-LINK Functional Test at Board Level
+    TEST_CATEGORY_MICROWAVE_SUB_UNIT_TEST = 601;               // MINI-LINK Test of Filter, CBN, Adapters, etc
+    TEST_CATEGORY_MICROWAVE_UNIT_TEST = 602;                   // MINI-LINK Functional Test at Unit level
+    TEST_CATEGORY_MICROWAVE_CONFIG_TEST = 603;                 // MINI-LINK Configuration Test
+    TEST_CATEGORY_MICROWAVE_SYSTEM_AND_PERFORMANCE_TEST = 604; // MINI-LINK System and Performance Test
+    TEST_CATEGORY_MICROWAVE_SCREENING_TEST = 605;              // MINI-LINK Screening Test for Failure Detection
+    TEST_CATEGORY_MICROWAVE_MISCELLANEOUS_TEST = 606;          // Miscellaneous Tests
+    TEST_CATEGORY_MICROWAVE_DESIGN_VERIFICATION_TEST = 607;    // MINI-LINK Temperature Test  (TQT/LTT) 
+    TEST_CATEGORY_MICROWAVE_INST_SERVICE_TEST = 608;           // Calibration of Test Equipment
+    TEST_CATEGORY_MICROWAVE_FINAL_ASSEMBLY = 609;              // MINI-LINK Final Assembly and Test
+    TEST_CATEGORY_MICROWAVE_BOUNDARY_SCAN = 610;               // MINI-LINK Boundary Scan Test
+    TEST_CATEGORY_MICROWAVE_ADP_TEST = 611;                    // MINI-LINK Analog and DC Performance Test
+    TEST_CATEGORY_MICROWAVE_TI_TEST = 612;                     // MINI-LINK Traffic Interface Test
+    TEST_CATEGORY_MICROWAVE_POWER_TEST = 613;                  // MINI-LINK Power Functional Test
+    TEST_CATEGORY_MICROWAVE_CUSTOMER_CONFIG = 614;             //MINI-LINK Customer Configuration Test
+
+    // ERS System Level Test
+    TEST_CATEGORY_NODE_CALIBRATION_TEST = 81;         // Calibration test
+    TEST_CATEGORY_NODE_DU_STARTUP_TEST = 82;          // Module system test
+    TEST_CATEGORY_NODE_HIGH_VOLTAGE_TEST = 83;        // High voltage test for node
+    TEST_CATEGORY_NODE_LAT_TEST = 84;                 // Log Analyze Tool
+    TEST_CATEGORY_NODE_TEST = 85;                     // Node test and Configuration software loading
+
+    // Optical & FRONTHAUL & Backhaul Routers
+    TEST_CATEGORY_TRANSPORT_BOARD_TEST = 90;          // Structure test at powered board level, such as: ICT; BSCAN; T-BOX
+    TEST_CATEGORY_TRANSPORT_GCT_TEST = 91;            // Ground Continuity Test
+    TEST_CATEGORY_TRANSPORT_SCREENING_TEST = 92;      // Screening test for detect some potential issues
+    TEST_CATEGORY_TRANSPORT_UNIT_TEST = 93;           // Functional Test at Unit level
+    TEST_CATEGORY_TRANSPORT_NODE_TEST = 94;           // Node HW+Config+application test
+    TEST_CATEGORY_TRANSPORT_CONFIGURATION_TEST = 95;  // First Commissioning
+    TEST_CATEGORY_TRANSPORT_FINAL_TEST = 96;          // Test before shipment to the customer
+    TEST_CATEGORY_TRANSPORT_OTHER_TEST = 99;          // Test Equipment Self Test, Additional Test
+
+    // Antenna Units
+    TEST_CATEGORY_ANTENNA_CALIB_TEST = 300;            // Calibration of Test Station
+    TEST_CATEGORY_ANTENNA_TUNING_TEST = 301;           // Calibration of Test Station
+    TEST_CATEGORY_ANTENNA_PIM_PRODUCTION_TEST = 302;   // PIM Production Test
+    TEST_CATEGORY_ANTENNA_PIM_SCREENING_TEST = 303;    // PIM Screening Test
+
+    // Test Hardware
+    TEST_CATEGORY_THW_STAND_ALONE_TEST = 700;         // Standalone Test
+    TEST_CATEGORY_THW_BOARD_TEST = 701;               // Board Test
+    TEST_CATEGORY_THW_UNIT_TEST = 702;                // Unit Test
+
+    // Common Test
+    TEST_CATEGORY_COMMON_TEST_SYSTEM_INVENTORY = 900; // Test Station Inventory
+    TEST_CATEGORY_COMMON_TEST_TESTER_VERIFICATION = 901;
+    TEST_CATEGORY_COMMON_TEST_TESTER_TROUBLE_SHOOTING = 902;
+
+    TEST_CATEGORY_NEWTON_TX_RX = 1000;                   // Fetch Test Category 200 and 201 yield (200*201) from MI
+    TEST_CATEGORY_THROUGHPUT_YIELD_DATA_ANALYSIS = 1001; //  Combine test category of sub level test
+}
+
+// Units - Follow SI if possible, don't use prefix like e.g. mV or uA.
+enum Unit {
+    UNIT_UNSPECIFIED = 0;  // Never use this
+    UNIT_NA = 1;           // Not applicable
+    UNIT_DBM = 2;          // Decibels milli-watts
+    UNIT_DB = 3;           // Decibel
+    UNIT_DBC = 4;          // Decibel to carrier
+    UNIT_PERCENT = 5;      // Percent (%) as in vodka
+    UNIT_W = 6;            // Watt as in Joule per second
+    UNIT_V = 7;            // Volt
+    UNIT_A = 8;            // Ampere
+    UNIT_OHM = 9;          // Ohms (resistance)
+    UNIT_DBFS = 10;        // Decibel to full scale
+    UNIT_C = 11;           // Celsius
+    UNIT_S = 12;           // Second(s)
+    UNIT_DEG = 13;         // Degree as in angle
+    UNIT_RAD = 14;         // Radians as in angle
+    UNIT_LIN = 15;         // As in linear scale
+    UNIT_BIT = 16;         // As in DAC bit
+    UNIT_BOOLEAN = 17;     // Boolean
+    UNIT_CANDELA = 18;     // Candela
+    UNIT_HZ = 19;          // Hertz
+    UNIT_STRING = 20;      // String
+    UNIT_NAME = 21;        // Name (string)
+    UNIT_UI = 22;          // Unit Interval
+    UNIT_G = 23;           // G force
+    UNIT_BYTE = 24;        // Byte
+    UNIT_PA = 25;          // Pascal SI unit for pressure, 1 hPa == 100 Pa.
+    UNIT_SPS = 26;         // Samples per second
+    UNIT_SAMPLES = 27;     // Samples
+    UNIT_Q = 28;           // Quality factor
+    UNIT_M = 29;           // Meter as in length
+    UNIT_T = 30;           // Tesla, magnetic flux density
+}
+
+// Ownership - Topic is under discussion as of 9th of November 2020.
+enum Owner {
+    // TODO: Define list of potential owners!
+    OWNER_UNSPECIFIED = 0;
+    OWNER_PTD = 1;
+    OWNER_PDU = 2;
+    OWNER_SUPPLY = 3;
+}
+
+// Define data point source.
+enum DataSource {
+    DATA_SOURCE_UNSPECIFIED = 0;
+    DATA_SOURCE_TEST_SPECIFICATION_REQUIREMENT = 1;   // Aka the 1524 database
+    DATA_SOURCE_TEST_SYSTEMATIZATION = 2;             // Generated by the test method
+    DATA_SOURCE_PTD_DATA_ANALYTICS = 3;               // Used when e.g. troubleshooting test method implementation
+    DATA_SOURCE_PDU_DATA_ANALYTICS = 4;               // Used when e.g. logging design parameters
+    DATA_SOURCE_SUPPLY_DATA_ANALYTICS = 5;            // Used when e.g. logging information related to production
+    DATA_SOURCE_SUPPLY_TROUBLESHOOTING = 6;           // Used when e.g. logging information useful when troubleshooting common issues.
+    DATA_SOURCE_LAB_SETUP = 7;                        // Used when e.g. calibrating or testing at lab.
+    DATA_SOURCE_PRODUCTION_CALIBRATION = 8;           // Used when generating production calibration data.
+}
+
+// Carrier type, used when requesting external stimuli.
+enum CarrierType {
+  // Default, should typically never be used.
+  CARRIER_TYPE_UNSPECIFIED = 0;
+  // Simple continuous wave signal
+  CARRIER_TYPE_CW = 1;
+
+// CARRIER_TYPE_Lxxxx_xxxx   (LTE FDD)
+  // LTE1.4 @ 7.68 MSPS
+  CARRIER_TYPE_L1400_7680 = 10;
+  // LTE5 @ 7.68 MSPS
+  CARRIER_TYPE_L5000_7680 = 11;
+  // LTE10 @ 15.36 MSPS
+  CARRIER_TYPE_L10000_15360 = 12;
+  // LTE20 @ 30.72 MSPS
+  CARRIER_TYPE_L20000_30720 = 13;
+  // LTE20 @ 19.20 MSPS
+  CARRIER_TYPE_L20000_19200 = 14;
+  // LTE10 @ 11.52 MSPS
+  CARRIER_TYPE_L10000_11520 = 15;
+  // LTE15 @ 15.36 MSPS
+  CARRIER_TYPE_L15000_15360 = 16;
+  // LTE20 @ 23.04 MSPS
+  CARRIER_TYPE_L20000_23040 = 17;
+
+// CARRIER_TYPE_Txxxx_xxxx   (LTE TDD)
+  // LTE5 @ 7.68 MSPS
+  CARRIER_TYPE_T5000_7680 = 21;
+  // LTE10 @ 15.36 MSPS
+  CARRIER_TYPE_T10000_15360 = 22;
+  // LTE20 @ 30.72 MSPS
+  CARRIER_TYPE_T20000_30720 = 23;
+  // LTE1.4 @ 7.68 MSPS
+  CARRIER_TYPE_T1400_7680 = 24;
+  // LTE 10 @ 11.52 MSPS
+  CARRIER_TYPE_T10000_11520 = 25;
+  // LTE15 @ 15.36 MSPS
+  CARRIER_TYPE_T15000_15360 = 26;
+  // LTE 20 @ 19.20 MSPS
+  CARRIER_TYPE_T20000_19200 = 27;
+  // LTE 20 @ 23.04 MSPS
+  CARRIER_TYPE_T20000_23040 = 28;
+
+// CARRIER_TYPE_Fxxx_xxxx    (NR FDD)
+// NR5 @ 7.68 MSPS
+  CARRIER_TYPE_F5000_7680 = 40;
+// NR20 @ 23.04 MSPS
+  CARRIER_TYPE_F20000_23040 = 41;
+// NR40 @ 46.08 MSPS
+  CARRIER_TYPE_F40000_46080 = 42;
+// NR30 @ 38.4 MSPS
+  CARRIER_TYPE_F30000_38400 = 43;
+  // NR10 @ 11.52 MSPS
+  CARRIER_TYPE_F10000_11520 = 44;
+  // NR100 @ 115.2 MSPS
+  CARRIER_TYPE_F100000_115200 = 45;
+  // HR80 @ 92.16 MSPS
+  CARRIER_TYPE_F80000_92160 = 46;
+  // NR15 @ 19.2MSPS
+  CARRIER_TYPE_F15000_19200 = 47;
+
+// CARRIER_TYPE_Nxxx_xxxx    (NR TDD)
+  // NR10 @ 15.36 MSPS
+  CARRIER_TYPE_N10000_15360 = 50;
+  // NR20 @ 23.04 MSPS
+  CARRIER_TYPE_N20000_23040 = 51;
+  // NR40 @ 46.08 MSPS
+  CARRIER_TYPE_N40000_46080 = 52;
+  // NR60 @ 76.8 MSPS
+  CARRIER_TYPE_N60000_76800 = 53;
+  // NR80 @ 92.16 MSPS
+  CARRIER_TYPE_N80000_92160 = 54;
+  // NR100 @ 115.2 MSPS
+  CARRIER_TYPE_N100000_115200 = 55;
+  // NR50 @ 57.6 MSPS
+  CARRIER_TYPE_N50000_57600 = 56;
+  // NR30 @ 38.4 MSPS
+  CARRIER_TYPE_N30000_38400 = 57;
+  // NR5 @ 7.68 MSPS
+  CARRIER_TYPE_N5000_7680 = 58;
+  // NR15 @ 19.2MSPS
+  CARRIER_TYPE_N15000_19200 = 59;
+  // NR10 @ 11.52 MSPS
+  CARRIER_TYPE_N10000_11520 = 60;
+
+// CARRIER_TYPE_Gxxx_xxxx    (GSM)
+  // GSM0.2 @ 0.96 MSPS
+  CARRIER_TYPE_G200_0960 = 90;
+
+// CARRIER_TYPE_Wxxx_xxxx    (WCDMA)
+  // WCDMA5 @ 3.84 MSPS (DL)
+  CARRIER_TYPE_W5000_3840 = 95;
+  // WCDMA5 @ 7.68 MSPS (UL)
+  CARRIER_TYPE_W5000_7680 = 96;
+}
+
+// Test model, used when requesting external stimuli.
+enum TestModel {
+  // Deafult.
+  TEST_MODEL_UNSPECIFIED = 0;
+  // Simple continuous wave signal, typically used in combination with 'CARRIER_TYPE_CW'
+  TEST_MODEL_CW = 1;
+  // Test model 1.1.
+  TEST_MODEL_TM1p1 = 2;
+  // Test model 2.
+  TEST_MODEL_TM2 = 3;
+  // Test model 3.1.
+  TEST_MODEL_TM3p1 = 4;
+  // Test model 3.1a.
+  TEST_MODEL_TM3p1a = 5;
+  // Test model 6.
+  TEST_MODEL_TM6 = 6;
+  // Test model QPSK.
+  TEST_MODEL_QPSK = 7;
+  // Test model GMSK.
+  TEST_MODEL_GMSK = 8;
+  // Test model GMSK Switch.
+  TEST_MODEL_GMSK_SWITCH = 9;
+  // Test model 8psk mod.
+  TEST_MODEL_8PSK_MOD = 10;
+  // Test model 3.2.
+  TEST_MODEL_TM3p2 = 11;
+  // Test model 3.2.
+  TEST_MODEL_TM3p3 = 12;
+  // Test model 2a.
+  TEST_MODEL_TM2a = 13;
+
+  // Specific test models created by PTD
+
+  // Multitone simulating TM3p1a used for highband TX output power calibration without TOR.
+  TEST_MODEL_MT100_NR_TM3P1A_V1 = 100;
+
+  // 1 Resource block TEST_MODEL_TM1p1
+  TEST_MODEL_TM1P1_1RB = 101;
+}
+
+// Logging severity levels.
+enum LogLevel {
+  LOG_LEVEL_UNSPECIFIED = 0;
+  // Logs that contain the most detailed messages. These messages may contain sensitive application data. These messages are disabled by default and should never be enabled in a production environment.
+  LOG_LEVEL_TRACE = 1;
+  // Logs that are used for interactive investigation during development. These logs should primarily contain information useful for debugging and have no long-term value.
+  LOG_LEVEL_DEBUG = 2;
+  // Logs that track the general flow of the application. These logs should have long-term value.
+  LOG_LEVEL_INFORMATION = 3;
+  // Logs that highlight an abnormal or unexpected event in the application flow, but do not otherwise cause the application execution to stop.
+  LOG_LEVEL_WARNING = 4;
+  // Logs that highlight when the current flow of execution is stopped due to a failure. These should indicate a failure in the current activity, not an application-wide failure.
+  LOG_LEVEL_ERROR = 5;
+  // Logs that describe an unrecoverable application or system crash, or a catastrophic failure that requires immediate attention.
+  LOG_LEVEL_CRITICAL = 6;
+}
+
+// CPRI port identifier
+enum SfpPort {
+  SFP_PORT_UNSPECIFIED = 0;
+  SFP_PORT_A1 = 1;
+  SFP_PORT_A2 = 2;
+  SFP_PORT_B1 = 3;
+  SFP_PORT_B2 = 4;
+  SFP_PORT_C1 = 5;
+  SFP_PORT_C2 = 6;
+  SFP_PORT_D1 = 7;
+  SFP_PORT_D2 = 8;
+}
+
+// Technology, Radio Access Technology.
+enum RadioAccessTechnology {
+  // Default.
+  RADIO_ACCESS_TECHNOLOGY_UNSPECIFIED = 0;
+  // LTE Frequency Division Duplexing
+  RADIO_ACCESS_TECHNOLOGY_LTE_FDD = 1;
+  // LTE Time Division Duplexing
+  RADIO_ACCESS_TECHNOLOGY_LTE_TDD = 2;
+  // NR Frequency Division Duplexing
+  RADIO_ACCESS_TECHNOLOGY_NR_FDD = 3;
+  // NR Time Division Duplexing
+  RADIO_ACCESS_TECHNOLOGY_NR_TDD = 4;
+  // WCDMA.
+  RADIO_ACCESS_TECHNOLOGY_WCDMA = 5;
+  // GSM
+  RADIO_ACCESS_TECHNOLOGY_GSM = 6;
+}
+
+// Sample rate
+enum FS {
+  // Default.
+  FS_UNSPECIFIED = 0;
+  // 7.68 MSPS
+  FS_7p68 = 1;
+  // 15.36 MSPS
+  FS_15p36 = 2;
+  // 23.04 MSPS
+  FS_23p04 = 3;
+  // 30.72 MSPS
+  FS_30p72 = 4;
+  // 46.08 MSPS
+  FS_46p08 = 5;
+  // 76.8 MSPS
+  FS_76p8 = 6;
+  // 92.16 MSPS
+  FS_92p16 = 7;
+  // 115.2 MSPS
+  FS_115p2 = 8;
+  // 3.84 MSPS
+  FS_3p84 = 9;
+  // 0.96 MSPS
+  FS_0p96 = 10;
+}
+
+// Type of file.
+enum FileIdentifier {
+  // Default.
+  FILE_IDENTIFIER_UNSPECIFIED = 0;
+  // 1524, test requirement, sqlite format.
+  FILE_IDENTIFIER_DB_1524_SQLITE = 1;
+  // 4/1524, excemption, edb format.
+  FILE_IDENTIFIER_DB4_1524 = 2;
+  // 15212, database update description, edb format.
+  FILE_IDENTIFIER_DB15212 = 3;
+}
+
+// External devices used for component config id.
+enum ComponentConfigIdExternalDevice {
+  // Deafult.
+  COMPONENT_CONFIG_ID_EXTERNAL_DEVICE_UNSPECIFIED = 0;
+  // Filter.
+  COMPONENT_CONFIG_ID_EXTERNAL_DEVICE_FILTER_TYPE = 1;
+  // Antenna.
+  COMPONENT_CONFIG_ID_EXTERNAL_DEVICE_ANT_ARRAY_TYPE = 2;
+  // Antenna filter unit (AFU).
+  COMPONENT_CONFIG_ID_EXTERNAL_DEVICE_ANT_ARRAY_FILTER_UNIT = 3;
+  // Psu, AC/DC.
+  COMPONENT_CONFIG_ID_EXTERNAL_DEVICE_PSU = 4;
+}
+
+enum StimuliError {
+    STIMULI_ERROR_UNSPECIFIED = 0;
+    // Requested IBW is not supported
+    STIMULI_ERROR_IBW_EXCEEDED = 1;
+    // The requested number of CWs is not supported
+    STIMULI_ERROR_NO_CW_EXCEEDED = 2;
+    // The requested number of MTs is not supported
+    STIMULI_ERROR_NO_MT_EXCEEDED = 3;
+}
+
+enum Polarization {
+    POLARIZATION_UNSPECIFIED = 0;
+    // Non OTA measurements
+    POLARIZATION_NOT_APPLICABLE = 1;
+    // Only horizontal polarization
+    POLARIZATION_HORIZONTAL = 2;
+    // Only vertical polarization
+    POLARIZATION_VERTICAL = 3;
+    // Both polarizations active simultaneously
+    POLARIZATION_BOTH = 4;
+}
+
+enum PhaseDiffError {
+  // Default
+  PHASE_DIFF_ERROR_UNSPECIFIED = 0;
+  // Indicating synchronization issues
+  PHASE_DIFF_ERROR_SYNCHRONIZATION_ERROR = 1;
+}
+
+enum TestGroup {
+  // Unspecified
+  TEST_GROUP_UNSPECIFIED = 0;
+
+  // Digital measurements performed internally without external instruments.
+  // Test types: dig_dc_indicator_check, dig_internal_channel_check
+  // Test(s): ?
+  TEST_GROUP_DIGITAL_INTERNAL = 1;
+
+  // TX calibration and non-spectrum performance tests. All spectrum measurements are executed from PC SW for now.
+  // Test HW: PM Time Trace
+  // Test(s): Noise Level, VGA Cal, TOR Att cal, TOR Gain Cal, TX ATT Cal, PSAT etc...
+  TEST_GROUP_TX_NON_SPECTRUM = 2;
+
+  // TX DVSWR
+  // Test HW:
+  // 1) Requiring at least 3 calibration loads with sufficient geometric distance.
+  // 2) Loads for validation with sufficient geometric distance to calibration loads.
+  // Test(s): DVSWR cal & performance
+  TEST_GROUP_TX_DVSWR = 3;
+
+  // RX Calibration
+  // TEST HW: One CW or one multi-tone
+  // Test(s): VGA Cal, AGC Cal, Gain and Delay cal
+  TEST_GROUP_RX_CAL = 4;
+
+  // RX Perf
+  // Test HW: CW + Modulated signal, sufficiently low path loss for performance measurements like e.g. IM & blocking
+  // Test(s): Gain Accuracy, Noise Figure, Input Return Loss, EVM, IM, Blocking
+  TEST_GROUP_RX_PERF = 5;
+
+  // TX Psat
+  // Test HW: No requirement, antenna ports terminated.
+  // Test(s): Psat.
+  TEST_GROUP_TX_PSAT = 6;
+
+  //TRX Screen Test
+  //Test HW: No signal in the test path
+  //Test(s): Tx and Rx screeing test
+  TEST_GROUP_TRX_SCREEN = 7;
+
+  // Antenna Calibration
+  // TEST HW: Modulated signal + Spectrum analyzer
+  // Test(s): AC Cal, MCAC Cal etc...
+  TEST_GROUP_ANT_CAL = 8;
+
+  // PA Calibration
+  // TEST HW: No requirement.
+  // Test(s): PA VDD and bias calibration.
+  TEST_GROUP_PA_CAL = 9;
+
+  // TX Isolation
+  // Test HW: No requirement, antenna ports terminated.
+  // Test(s): TX Isolation measurement.
+  TEST_GROUP_TX_ISOLATION = 10;
+
+  // Antenna Performance
+  // TEST HW: Modulated signal + Spectrum analyzer
+  // Test(s): AC Perf, MCAC Perf etc...
+  TEST_GROUP_ANT_PERF = 11;
+
+  // TX with dpd
+  // Test HW: No requirement, antenna ports terminated.
+  // Test(s): Peak Power Capability
+  TEST_GROUP_TX_WITH_DPD = 12;
+}

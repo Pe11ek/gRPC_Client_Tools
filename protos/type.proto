@@ -1,0 +1,326 @@
+// This file includes common proto/production data types
+
+syntax = "proto3";
+
+import "enums.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/duration.proto";
+
+package proto.production.type;
+
+message TimeLog {
+    // Unix Epoch timestamp
+    google.protobuf.Timestamp start_time = 1;
+    // Unix Epoch notation.
+    google.protobuf.Duration duration = 2;
+}
+
+/*****************************************************************************/
+/* Data Object and Supported Data Types                                      */
+/*****************************************************************************/
+
+// String vector object
+message StringVector {
+    repeated string elements = 1;
+}
+
+// Integer32 vector object
+message Int32Vector {
+    repeated sint32 elements = 1;
+}
+
+// Integer64 vector object
+message Int64Vector {
+    repeated sint64 elements = 1;
+}
+
+// Double vector object
+message DoubleVector {
+    repeated double elements = 1;
+}
+
+// Vector of booleans
+message BoolVector {
+    repeated bool elements = 1;
+}
+
+// vector of floats
+message FloatVector {
+    repeated float elements = 1;
+}
+
+// I/Q vector optimized for size
+message IqVectorInt32 {
+    repeated sint32 i = 1;
+    repeated sint32 q = 2;
+}
+
+// I/Q vector optimized for size
+message IqVectorFloat {
+    repeated float i = 1;
+    repeated float q = 2;
+}
+
+// Enumerator, used to generate uniform number sequences
+message UniformSequence {
+    proto.production.enums.Unit unit = 1;
+    // Start value
+    double start = 2;
+    // Separation between consecutive elements
+    double sep = 3;
+}
+
+// Generalized Vector
+message Vector {
+    proto.production.enums.Unit unit = 1;
+    oneof value {
+        StringVector string_vector = 2;
+        Int64Vector int64_vector = 3;
+        DoubleVector double_vector = 4;
+        FloatVector float_vector = 5;
+        BoolVector bool_vector = 6;
+        Int32Vector int32_vector = 7;
+    }
+}
+
+// General x/y-vector
+message XyVector {
+    Vector x = 1;
+    Vector y = 2;
+}
+
+// General uniform vector
+message UniformXyVector {
+    UniformSequence x = 1;
+    Vector y = 2;
+}
+
+// General IQ Vector
+message IqVector {
+    proto.production.enums.Unit unit = 1;
+    oneof value {
+        IqVectorInt32 iq_int32 = 2;
+        IqVectorFloat iq_float = 3;
+    }
+}
+
+// IQ vector with x-axis
+message XIqVector {
+    Vector x = 1;
+    IqVector y = 2;
+}
+
+// IQ vector with a uniformly distributed x-values
+message UniformXIqVector {
+    UniformSequence x = 1;
+    IqVector y = 2;
+}
+
+// Single scatter parameter
+message Sp {
+    // Stimuli port number
+    uint32 port_stimulus = 1;
+    // Response port number
+    uint32 port_response = 2;
+    // Vector of in-phase and quadrature values
+    IqVector iq_vector = 3;
+}
+
+// Multi-port scatter parameter
+message Snp {
+  oneof freq {
+    // Used when frequencies are distributed uniformly
+    UniformSequence uniform_sequence = 1;
+    // Used for non-uniformly distributed frequencies (must be of same length as sp IqVector)
+    Vector vector = 2;
+  }
+  // Scatter parameters
+  repeated Sp sp = 3;
+}
+
+message Scalar {
+    proto.production.enums.Unit unit = 1;
+    oneof value {
+        string string_value = 2;
+        sint64 sint64_value = 3;
+        double double_value = 4;
+        bool bool_value = 5;
+        float float_value = 6;
+        sint32 sint32_value = 7;
+        uint32 uint32_value = 8;
+        uint64 uint64_value = 9;
+    }
+}
+
+// Generic test data object.
+message Data {
+    oneof value {
+
+        // Reserved for potential empty message
+        // google.protobuf.Empty empty = 1;
+
+        // Scalar values:
+        Scalar scalar = 2;
+
+        // Vectors of simple scalars:
+        Vector vector = 20;
+        IqVector iq_vector = 21;
+
+        // Vectors of pairs:
+        XyVector xy_vector = 30;
+        XIqVector xiq_vector = 31;
+
+        // Vectors of pairs having uniform x or freq axis:
+        UniformXyVector uniform_xy_vector = 40;
+        UniformXIqVector uniform_xiq_vector = 41;
+
+        // Scatter parameters
+        Sp sp = 50;
+        Snp snp = 51;
+    }
+}
+
+/*****************************************************************************/
+/* Limit                                                                     */
+/*****************************************************************************/
+
+// MT (Monitoring) i.e. no limit
+message LimitMt {
+    proto.production.enums.Unit unit = 1;
+}
+
+// Equal
+message LimitEq {
+    Data lim = 1;
+}
+
+// Greater then or equal
+message LimitGte {
+    Data low = 1;
+}
+
+// Less than or equal
+message LimitLte {
+    Data high = 1;
+}
+
+// Greater than or equal to 'low'  AND  less than or equal to 'high'
+message LimitGteLte {
+    Data low = 1;
+    Data high = 2;
+}
+
+// Limit message
+message Limit {
+    oneof limit {
+        LimitMt mt = 1;
+        LimitEq eq = 2;
+        LimitGte gte = 3;
+        LimitLte lte = 4;
+        LimitGteLte gtelte = 5;
+    }
+}
+
+/*****************************************************************************/
+/* PID                                                                       */
+/*****************************************************************************/
+
+// Ericsson AB product ID
+message ProductId {
+    // E.g. "KRD123456"
+    string product = 1;
+    // E.g "1" as in "KRD123456/1"
+    string slash = 2;
+    // E.g. "R1A" as in "KRD123456/1 R1A"
+    string rstate = 3;
+}
+
+/*****************************************************************************/
+/* Test Point Data                                                           */
+/*****************************************************************************/
+
+message Benchmark {
+    // Time stamp
+    TimeLog timestamp = 1;
+    // Additional timestamps
+    map<string, TimeLog> timelog = 2;
+}
+
+message Property {
+    // Annotations
+    repeated string annotations = 1;
+    // Properties
+    map<string, Data> map = 2;
+}
+
+message Children {
+    // References to related test point data instances
+    repeated uint64 test_point_child_seqids = 1;
+    // References to related auxiliary data instances
+    repeated uint64 auxiliary_data_child_seqids = 2;
+    // References to transmission data points
+    repeated uint64 transmission_data_point_seqids = 3;
+}
+
+message DataPoint {
+    // Session unique object id, used when referencing data objects.
+    uint64 seqid = 1;
+    // Common data header
+    Benchmark benchmark = 2;
+    // Index 0,1,..n
+    uint32 index = 3;
+    // Last index: length(x) - 1
+    uint32 last_index = 4;
+    // Total size [byte]: sum_size_of(m[0].point.data, m[1].point.data, ... m[n].point.data)
+    uint64 total_size = 5;
+    // Data
+    Data data = 6;
+    // Properties used for searching
+    Property property = 7;
+    // References, list of direct references
+    Children children = 8;
+    // Ownership
+    proto.production.enums.Owner owner = 9;
+    // Source of data point
+    proto.production.enums.DataSource source = 10;
+}
+
+// A DataPoint explicitly only using data type Snp
+message TransmissionDataPoint {
+    // Session unique object id, used when referencing data objects.
+    uint64 seqid = 1;
+    // Common data header
+    Benchmark benchmark = 2;
+    // Index 0,1,..n
+    uint32 index = 3;
+    // Last index: length(x) - 1
+    uint32 last_index = 4;
+    // Total size [byte]: sum_size_of(m[0].point.data, m[1].point.data, ... m[n].point.data)
+    uint64 total_size = 5;
+    // Data
+    Snp data = 6;
+    // Properties used for searching
+    Property property = 7;
+    // References, list of direct references
+    Children children = 8;
+    // Ownership
+    proto.production.enums.Owner owner = 9;
+    // Source of data point
+    proto.production.enums.DataSource source = 10;
+}
+
+// Unique test session identifier
+message SessionId {
+    // E.g. DUT serial number "C82123456" or Test Station ID "7239"
+    string device_id = 1;
+    // Absolute start time at Epoch format using nano second resolution
+    google.protobuf.Timestamp start_time = 2;
+}
+
+// Filter attributes, used for efficient query and partitioning.
+message FilterAttributes {
+  // E.g. "AIR5343", "Radio4490"
+  string product_family = 1;
+  // Factory, enum indicating production site. Could be used for partitioning.
+  proto.production.enums.FactoryCode factory = 2;
+}

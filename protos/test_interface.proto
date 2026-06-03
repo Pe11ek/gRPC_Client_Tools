@@ -1,0 +1,1214 @@
+﻿//
+// Description.: Messages related to test interface board control service.
+// Created by..: ECSTWS
+//
+syntax = "proto3";
+
+import "type.proto";
+import "status.proto";
+import "google/protobuf/timestamp.proto";
+import "common_enums.proto";
+import "common_types.proto";
+
+package proto.raptor2.test_interface;
+
+
+//===== TestInterfaceConfigurationService ========================================
+
+message SetHWInfoRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // Hardware device information.
+  HWInfo hw_info = 3;
+}
+
+// A collection of hardware device information.
+message HWInfos {
+  // One hardware device information.
+  repeated HWInfo hw_info = 1;
+}
+
+// Hardware device information.
+message HWInfo {
+  // Serial number [C82A593556]. Mandatory field.
+  string serial_number = 1;
+  // Product number [ROA 128 7654/1]. Mandatory field.
+  string product_number = 2;
+  // R-State [R1A]. Mandatory field.
+  string product_rstate = 3;
+  // HW name [TIB3]. Mandatory field.
+  string hw_name = 4;
+  // Production date [2021-12-24]. Mandatory field.
+  google.protobuf.Timestamp production_date = 5;
+  // Comment [Any valid comment]. Optional field.
+  string comment = 6;
+}
+
+// HW Info request message.
+message GetHWInfoRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // Mask to use while search for known hw, if hw_mask is empty all known hw will be returned.
+  string hw_name_mask = 3;
+}
+
+// Erase HW Info request message.
+message EraseHWInfoRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // HW name to erase, will erase all if empty.
+  string hw_name_to_erase = 3;
+}
+
+// SW Info request message.
+message GetSWInfoRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+}
+
+// A collection of software version information.
+message SWInfos {
+  // One software version information.
+  repeated SWInfo sw_info = 1;
+}
+
+// Software version information.
+message SWInfo {
+  // Product number [CXP 904 6543/1]. Mandatory field.
+  string product_number = 2;
+  // R-State [R1A]. Mandatory field.
+  string product_rstate = 3;
+  // SW name [MAIN MODULE]. Mandatory field.
+  string sw_name = 4;
+  // Comment [Any valid comment]. Optional field.
+  string comment = 6;
+}
+
+// Defines a set of profiles, customizing the test interface.
+message SetProfileRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // A set of profiles that is available for the currently tested dut, one profile per available HW.
+  repeated OneProfile profiles = 3;
+}
+
+// Defines one specific profile, customizing the test interface for a specific type of product.
+message OneProfile {
+  // Profile name, identifier to this profile [AIR6428].
+  string name = 1;
+  // The hardware target for this profile [TIB3].
+  string hw_target = 2;
+  // Boot mode configuration mapping
+  BootModeConfigurations boot_mode_config = 3;
+  // Alias to real name mapping for I/O signals.
+  IOMappings io_map = 4;
+  // Alias to real name mapping for uarts.
+  UartMappings uart_map = 5;
+  // Alias to real name mapping for voltage rails.
+  VoltageRailMappings voltage_rail_map = 6;
+  // Alias to real name mapping for fans.
+  FanMappings fan_map = 7;
+  // Software repository area mapping.
+  SoftwareRepositories software_repos = 8;
+  // I/O configuration.
+  IOConfigurations io_configuration = 9;
+  // Uart configuration.
+  UartConfigurations uart_configuration = 10;
+  // Voltage rail configuration.
+  VoltageRailConfigurations voltage_rail_configuration = 11;
+  // Alias to real name mapping for external alarms.
+  ExternalAlarmMappings external_alarm_map = 12;
+  // Alias to real name mapping for triggers.
+  TriggerMappings trigger_map = 13;
+  // Fan configuration.
+  FanConfigurations fan_configuration = 14;
+}
+
+// A set of bootmode configurations.
+message BootModeConfigurations {
+  // A set of bootmode configurations.
+  repeated BootModeConfiguration boot_mode_configs = 1;
+}
+
+// Bootmode configuration
+message BootModeConfiguration {
+  // The boot mode.
+  proto.raptor2.common_enums.BootModeSelection mode = 1;
+  // A collection of I/O settings related to this mode.
+  repeated IOSetting io_settings = 2;
+}
+
+// I/O setting for this pin.
+message IOSetting {
+  // Actual name of the I/O,
+  string io_name = 1;
+  // The state of the I/O.
+  bool state = 2;
+}
+
+// A set of I/O mappings.
+message IOMappings {
+  // A set of I/O mappings.
+  repeated IOMapping io_maps = 1;
+}
+
+// I/O signal alias and state mapping.
+message IOMapping {
+  // The alias for the I/O signal to map.
+  string alias = 1;
+  // The actual I/O name.
+  string actual_name = 2;
+  // The state where the I/O is activated.
+  bool state = 3;
+}
+
+// A set of uart mappings.
+message UartMappings {
+  // A set of uart mappings.
+  repeated UartMapping uart_maps = 1;
+}
+
+// Uart alias mapping.
+message UartMapping {
+  // Uart alias to map.
+  string alias = 1;
+  // The actual uart name.
+  string actual_name = 2;
+}
+
+// A set of voltage rail alias mapping.
+message VoltageRailMappings {
+  // A set of voltage rail alias mappings.
+  repeated VoltageRailMapping voltage_rail_maps = 1;
+}
+
+// Voltage rail alias mapping.
+message VoltageRailMapping {
+  // Voltage name alias to map.
+  string alias = 1;
+  // The actual voltage rail name.
+  string actual_name = 2;
+}
+
+// A set of fan mappings.
+message FanMappings {
+  // A set of fan mappings.
+  repeated FanMapping fan_maps = 1;
+}
+
+// Fan alias mapping.
+message FanMapping {
+  // Fan alias to map.
+  string alias = 1;
+  // The actual fan name.
+  string actual_name = 2;
+}
+
+message FanConfigurations {
+  // A set of Fan configurations.
+  repeated FanConfiguration data = 1;
+}
+
+message FanConfiguration {
+  // Fan name.
+  string name = 1;
+  // Fan frequency.
+  uint32 freq = 2;
+  // Default fan speed.
+  uint32 default_speed = 3;
+}
+
+// A set of external alarm alias mapping.
+message ExternalAlarmMappings {
+  // A set of external alarm alias mappings.
+  repeated ExternalAlarmMapping external_alarm_maps = 1;
+}
+
+// External alarm alias mapping.
+message ExternalAlarmMapping {
+  // External alarm name alias to map.
+  string alias = 1;
+  // The actual external alarm name.
+  string actual_name = 2;
+}
+
+// A set of trigger mappings.
+message TriggerMappings {
+  // A set of trigger mappings.
+  repeated TriggerMapping trigger_maps = 1;
+}
+
+// Trigger alias mapping.
+message TriggerMapping {
+  // Trigger alias to map.
+  string alias = 1;
+  // The actual trigger name.
+  string actual_name = 2;
+}
+
+// Mapping of software repository against area.
+message SoftwareRepositories {
+  // A set of software repository mappings.
+  repeated SoftwareAreaConfiguration software_area_configurations = 1;
+}
+
+// I/O configurations.
+message IOConfigurations {
+  // A set of I/O configuration.
+  repeated IOConfiguration data = 1;
+}
+
+// I/O configuration.
+message IOConfiguration {
+  // I/O name
+  string name = 1;
+  // Direction, when output is selected the state will be low.
+  proto.raptor2.common_enums.IODirection io_direction = 2;
+  // Voltage level, the level that the IO will be configured for and connected to.
+  proto.raptor2.common_enums.IOVoltageLevel io_voltage_level = 3;
+}
+
+// IO Request
+message IORequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // The IO to get/set.
+  string alias = 3;
+  // The state to set.
+  bool state = 4;
+}
+
+message IOSafeDefaultsRequest
+{
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+}
+
+// Result from an IO request.
+message IOResponse {
+  // Status of the request.
+  proto.production.status.Status status = 1;
+  // State of the requested IO.
+  bool state = 2;
+}
+
+// Uart configurations.
+message UartConfigurations {
+  // A set of uart configuration.
+  repeated UartConfiguration data = 1;
+}
+
+// Uart configuration.
+message UartConfiguration {
+  // Uart reference name.
+  string name = 1;
+  // Telnet port number where this data stream is available.
+  uint32 port_number = 2;
+  // Uart baudrate.
+  proto.raptor2.common_enums.UartBaudrate baudrate = 3;
+  // Uart parity.
+  proto.raptor2.common_enums.UartParity parity = 4;
+  // Uart databits.
+  proto.raptor2.common_enums.UartDatabits databits = 5;
+  // Uart stopbits.
+  proto.raptor2.common_enums.UartStopbits stopbits = 6;
+  // Uart hardware interface.
+  proto.raptor2.common_enums.UartHardwareInterface hardware_interface = 7;
+  // Voltage level. Only used on connectors where a voltage is supplied alongside the Uart interface.
+  proto.raptor2.common_enums.IOVoltageLevel voltage_level = 8;
+}
+
+// TSP uart configuration.
+message TspUartConfigurationRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // Uart reference name.
+  proto.raptor2.common_enums.UartPortName name = 3;
+  // Uart baudrate.
+  proto.raptor2.common_enums.UartBaudrate baudrate = 4;
+  // Uart parity.
+  proto.raptor2.common_enums.UartParity parity = 5;
+  // Uart databits.
+  proto.raptor2.common_enums.UartDatabits databits = 6;
+  // Uart stopbits.
+  proto.raptor2.common_enums.UartStopbits stopbits = 7;
+}
+
+// Result from a TSP uart communication request.
+message TspUartConfigurationResponse {
+  // Status of the communication request.
+  proto.production.status.Status status = 1;
+}
+
+// Loop test of uart.
+message UartCommunicationRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // Uart test name, e.g EC, Modem, Fan, RS485.
+  string alias = 3;
+  // Loop data of uart.
+  string uart_data = 4;
+  // Direction of data, receive data from dut or transmitt data from dut.
+  proto.raptor2.common_enums.UartDirection uart_direction = 5;
+}
+
+// Result from a uart communication request.
+message UartCommunicationResponse {
+  // Status of the communication request.
+  proto.production.status.Status status = 1;
+  // The uart data.
+  string data = 2;
+}
+
+message VoltageRailConfigurations {
+  // A set of voltage rail configurations.
+  repeated VoltageRailConfiguration data = 1;
+}
+
+message VoltageRailConfiguration {
+  // Voltage rail reference name.
+  string name = 1;
+  // Expected voltage.
+  double voltage = 2;
+}
+
+// The request alter external alarm..
+message ExternalAlarmRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // The external alarm name.
+  string alias = 3;
+  // The external alarm state to set.
+  proto.raptor2.common_enums.ExternalAlarmState state = 4;
+}
+
+// Request for a voltage measurement.
+message MeasureVoltageRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // What voltage to measure.
+  string alias = 3;
+  // Enable/Disable Load for measurement.
+  bool load_enabled = 4;
+}
+
+// Result from a voltage measurement.
+message MeasureVoltageResponse {
+  // Status of the performed measurement.
+  proto.production.status.Status status = 1;
+  // The measured voltage [V].
+  double value = 2;
+}
+
+// What mode to select.
+message ModeSelectRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // Selected mode.
+  oneof mode {
+    // Bootmode to select.
+    proto.raptor2.common_enums.BootModeSelection boot_mode = 3;
+  }
+}
+
+// Request for setting fan speed.
+message SetFanSpeedRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // The fan to set speed for.
+  string alias = 3;
+  // The speed to set. 0-100%
+  int32 speed = 4;
+}
+
+// Request for reading fan speed.
+message ReadFanSpeedRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // The fan to get speed for.
+  string alias = 3;
+}
+
+// Result from a read fan speed request.
+message ReadFanSpeedResponse {
+  // Status.
+  proto.production.status.Status status = 1;
+  // The speed of the fan.
+  int32 speed = 2;
+}
+
+// Request for reading fan info.
+message ReadFanInfoRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // Dut position, used as identifier in a multidut setup.
+  uint32 dut_position = 2;
+}
+
+// Fan information.
+message FanInfo {
+  // Is fan connected.
+  bool fan_detected = 1;
+  // Current consumption in A.
+  double current = 2;
+  // Current PWM setting in % 0-100.
+  uint32 pwm_speed = 3;
+  // Fan alias name.
+  string fan_name = 4;
+}
+
+// Result from a read fan info request.
+message ReadFanInfoResponse {
+  // Status.
+  proto.production.status.Status status = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // A set of FanInfo.
+  repeated FanInfo info = 3;
+}
+
+// Request of a streamed request message (from client to server).
+message SoftwareRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // One of message
+  oneof msg {
+    // Software item that is requested in a specific area.
+    // All software items is expected to be transferred before a response is to be sent by the server.
+    SoftwareItem item = 3;
+    // When all software items has been sent, this message is needed to be sent for ack.
+    SoftwareItemsFinalized items_finalized = 4;
+    // Software item content, byte array, the content may be split in multiple messages.
+    SoftwareItemContent content = 5;
+  }
+}
+
+// Information of a Software stored to the repository.
+message SoftwareItem {
+  // Description of SW [PBOOT AIR6419].
+  string description = 1;
+  // Product number of SW [CXC 174 1399/5].
+  string product_number = 2;
+  // Rstate of SW [R1AZF].
+  string rstate = 3;
+  // The type of software (area).
+  proto.raptor2.common_enums.SoftwareType sw_type = 4;
+  // The filename and extension, just for information,
+  // extension can be used to determine what type of file it is (sxlf, zip, bin).
+  string filename = 5;
+  // The MD5 hash of the file content.
+  string hash = 6;
+  // The total size of the file in bytes.
+  uint32 total_size = 7;
+}
+
+// This message tells the service that all SoftwareItem's has been transferred
+// After this message, evaluation of boot flash can be performed.
+message SoftwareItemsFinalized { }
+
+// The actual content of the software item (byte array)
+message SoftwareItemContent {
+  // The software type, used as reference to map the data to a specific item in server side.
+  proto.raptor2.common_enums.SoftwareType swType = 1;
+  // The actual file content, array of bytes, one file may be split in multiple messages.
+  bytes data = 2;
+}
+
+// Response of a streamed response message (from server to client).
+message SoftwareResponse {
+  // One of message.
+  oneof msg {
+    // Request of a software item upload.
+    SoftwareItemUploadRequest sw_item_upload_request = 1;
+    // Indicates that all preparations are finalized (loaded to memory).
+    SoftwarePreparationsDone sw_preparations_done = 2;
+  }
+}
+
+// Information of a software item to download (from server to client).
+message SoftwareItemUploadRequest {
+  // The software type, used as reference.
+  proto.raptor2.common_enums.SoftwareType swType = 1;
+  // Product number of SW.
+  string product_number = 2;
+  // Rstate of SW.
+  string rstate = 3;
+}
+
+// The final message indicating all sw updated (from server to client).
+message SoftwarePreparationsDone {
+  // Status when preparation is done.
+  proto.production.status.Status status = 1;
+}
+
+// Definition of an area holding one software item.
+message SoftwareAreaConfiguration {
+  proto.raptor2.common_enums.SoftwareType sw_type = 1;
+  // Startaddress for SW area in memory.
+  uint32 start_address = 2;
+  // Size of area for SW area in memory.
+  uint32 area_size = 3;
+  // Startaddress when erasing SW area in memory.
+  uint32 erase_start_address = 4;
+  // Size of area when erasing SW area in memory.
+  uint32 erase_area_size = 5;
+}
+
+// Message indicating cleanup action after boot.
+message CleanupAfterBootRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+}
+
+// Request of loading DC/DC firmware to DUT.
+message DcDcLoadFirmwareRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // A set of DC/DC firmware items
+  repeated DcDcFirmwareItem items = 3;
+}
+
+// Information about one DC/DC firmware item.
+message DcDcFirmwareItem {
+  // The type of file for this item.
+  proto.raptor2.common_enums.DcDcFirmwareFileType file_type = 1;
+  // This item filename, used as reference.
+  string filename = 2;
+  // The firmware data content to be loaded.
+  bytes firmware_data = 3;
+   // The type of chip for this item.
+  proto.raptor2.common_enums.DcDcFirmwareTargetType target_type = 4;
+}
+
+// Select the wanted mode.
+message SetPmBusControlModeRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // The control  mode to select.
+  proto.raptor2.common_enums.PmBusControlMode mode = 3;
+}
+
+// Select PMBus clock frequency.
+message SetPmbusClockFreqRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // The bus clock frequency to select.
+  proto.raptor2.common_enums.PmBusClock clock = 3;
+}
+
+// Select PMBus clock frequency response.
+message SetPmbusClockFreqResponse {
+  proto.production.status.Status status = 1;
+}
+
+// Request to update the ASIC configuration to DUT ASIC.
+message AsicConfigureRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // A set of ASIC configuration items (all ASIC's may not need a configuration item)
+  repeated AsicConfigItem items = 3;
+  // The type of ASIC the configuration is for.
+  proto.raptor2.common_enums.AsicConfigTargetType target_type = 4;
+}
+
+// Information about one ASIC configuration item.
+message AsicConfigItem {
+  // This item filename, used as reference.
+  string filename = 1;
+  // The type of ASIC the configuration is for.
+  proto.raptor2.common_enums.AsicConfigTargetType target_type = 2;
+  // The address on the i2c bus for the ASIC
+  uint32 device_address = 3;
+  // The firmware data content to be loaded.
+  bytes firmware_data = 4;
+}
+
+// Request to configuration J-TAG path.
+message JtagConfigureRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // The path selection for the J-Tag signals.
+  proto.raptor2.common_enums.JtagRoutePathSelection route_path = 3;
+  // The voltage level for the signals.
+  proto.raptor2.common_enums.JtagVoltageLevel voltage_level = 4;
+}
+
+// Check if DUT is connected to test interface.
+message DutConnectedRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+}
+
+// Response indicating if the DUT is connected to test interface
+message DutConnectedResponse {
+  // Status
+  proto.production.status.Status status = 1;
+  // True if the DUT is connected otherwise false.
+  bool dut_connected = 2;
+}
+
+// Modem Tx setup request.
+message ModemTransmitterRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // RF Port to be used
+  proto.raptor2.common_types.Port rf_port = 3;
+  // Absolute signal power level [dBm]
+  double signal_level = 4;
+}
+
+// Modem send string request.
+message ModemSendStringRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // String data to be sent.
+  string data = 3;
+}
+
+// Modem send string response.
+message ModemSendStringResponse {
+  // Status
+  proto.production.status.Status status = 1;
+}
+
+// Modem Rx setup request.
+message ModemReceiverLevelRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+}
+
+// Modem Rx response.
+message ModemReceiverLevelResponse {
+  // Absolute signal power level [dBm]
+  double signal_level = 1;
+  // Status
+  proto.production.status.Status status = 2;
+}
+
+// Modem Rx setup request.
+message CheckModemMessageRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // Expected Message.
+  string expected_message = 3;
+}
+
+// Modem Rx response.
+message CheckModemMessageResponse {
+  // Loop data that send and receive between connection points.
+  string data = 1;
+  // Status
+  proto.production.status.Status status = 2;
+}
+
+// Open modem port request.
+message OpenModemPortRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+}
+
+// Open modem port response.
+message OpenModemPortResponse {
+  // Status
+  proto.production.status.Status status = 1;
+}
+
+// Close modem port request.
+message CloseModemPortRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+}
+
+// Close modem port response.
+message CloseModemPortResponse {
+  // Status
+  proto.production.status.Status status = 1;
+}
+
+// Set modem attenuator request.
+message SetModemAttenuatorRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // Attenuator settings.
+  uint32 attenuator = 3;
+}
+
+// Set modem attenuator response.
+message SetModemAttenuatorResponse {
+  // Status
+  proto.production.status.Status status = 1;
+}
+
+// Firmware update request.
+message FirmwareUpdateRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // One of message
+  oneof msg {
+    // Software item that is requested in a specific area.
+    // All software items is expected to be transferred before a response is to be sent by the server.
+    SoftwareItem item = 3;
+    // Software item content, byte array, the content may be split in multiple messages.
+    SoftwareItemContent content = 4;
+  }
+}
+
+// Button probe state request.
+message ButtonProbeStateRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // Button probe type.
+  proto.raptor2.common_enums.ButtonProbeType probe_type = 3;
+  // Button probe state.
+  proto.raptor2.common_enums.ButtonProbeState probe_state = 4;
+}
+
+// Trigger state request.
+message TriggerStateRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // Trigger state.
+  proto.raptor2.common_enums.TriggerState trigger_state = 3;
+}
+
+// Trigger source request.
+message TriggerSourceRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // Trigger source.
+  string alias = 3;
+}
+
+message IfStatusResponse {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // Interface is busy (like erasing flash or similar).
+  bool busy_flag = 3;
+  // Progress value 0-100%.
+  uint32 busy_progress = 4;
+  // Error flag register which can be hardware dependent.
+  uint32 status_flag_register = 5;
+}
+
+message IfStatusRequest {
+    // Test session identifier.
+    proto.production.type.SessionId session = 1;
+    // DUT position, used as identifier in a multi-DUT setup.
+    uint32 dut_position = 2;
+}
+
+// Request of loading configuration file.
+message LoadConfigFileRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // Dut position, used as identifier in a multidut setup.
+  uint32 dut_position = 2;
+  // A set of configuration items.
+  repeated LoadConfigFileItem items = 3;
+}
+
+// Information about one configuration item.
+message LoadConfigFileItem {
+  // This item filename, used as reference.
+  string filename = 1;
+  // The file data content to be loaded.
+  bytes file_data = 2;
+}
+
+message PdbChannelConfigurationResponse {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // Channel
+  proto.raptor2.common_enums.PdbChannel channel = 2;
+  // Status.
+  proto.production.status.Status status = 3;
+  // Voltage in V
+  double voltage = 4;
+  // Current in A
+  double current = 5;
+}
+
+message PdbChannelConfigurationRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // Channel
+  proto.raptor2.common_enums.PdbChannel channel = 2;
+}
+
+message PdbOutputConfigurationResponse {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // Channel
+  proto.raptor2.common_enums.PdbChannel channel = 2;
+  // Status.
+  proto.production.status.Status status = 3;
+  // Output state
+  bool state = 4;
+}
+
+message PdbOutputConfigurationRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // Channel
+  proto.raptor2.common_enums.PdbChannel channel = 2;
+  // Output state
+  bool state = 3;
+}
+
+// Request for a voltage measurement.
+message PaxMeasureVoltageRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+}
+
+// Request for a voltage measurement.
+message PaxMeasureSpecificVoltageRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // ADC
+  proto.raptor2.common_enums.PaxAdc adc = 3;
+}
+
+// Result from a voltage measurement.
+message PaxMeasureVoltageResponse {
+  // Status of the performed measurement.
+  proto.production.status.Status status = 1;
+  // The measured voltage [V].
+  double value = 2;
+}
+
+// Request for a temperature measurement.
+message PaxMeasureTemperatureRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+}
+
+// Result from a temperature measurement.
+message PaxMeasureTemperatureResponse {
+  // Status of the performed measurement.
+  proto.production.status.Status status = 1;
+  // The measured voltage [V].
+  double value = 2;
+}
+
+// Request for an initialization.
+message PaxInitializeRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+}
+
+// Request for DAC range change.
+message PaxDacRangeRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // DAC range
+  proto.raptor2.common_enums.PaxDacRange range = 3;
+}
+
+// Request for gate voltage change.
+message PaxGateVoltageRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // Transistor
+  proto.raptor2.common_enums.PaxTransistor transistor = 3;
+  // Voltage [V].
+  double voltage = 4;
+}
+
+// Request to switch DMM.
+message SwitchDmmRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+}
+
+// Request to switch VDD.
+message SwitchVddRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // State
+  proto.raptor2.common_enums.SwitchState state = 3;
+}
+
+// Request to switch temperature.
+message SwitchTempRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+}
+
+// Request for DAC range change.
+message SwitchDacRangeRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // DAC range
+  proto.raptor2.common_enums.PaxDacRange range = 3;
+}
+
+// Request to switch TDD.
+message SwitchTddRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // State
+  proto.raptor2.common_enums.SwitchState state = 3;
+}
+
+// Request to switch MPA_ON.
+message SwitchMpaOnRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // State
+  proto.raptor2.common_enums.SwitchState state = 3;
+}
+
+// Request to switch DC5V.
+message SwitchDc5VRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // State
+  proto.raptor2.common_enums.SwitchState state = 3;
+}
+
+// Request to switch DCN7V.
+message SwitchDcN7VRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // State
+  proto.raptor2.common_enums.SwitchState state = 3;
+}
+
+// Request to switch DCN5V.
+message SwitchDcN5VRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // State
+  proto.raptor2.common_enums.SwitchState state = 3;
+}
+
+// Request to switch PA reset.
+message SwitchPaResetRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // State
+  proto.raptor2.common_enums.SwitchState state = 3;
+}
+
+// Request to switch DCN5V.
+message Switch1V8TorRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // State
+  proto.raptor2.common_enums.SwitchState state = 3;
+}
+
+// Request to switch RF path.
+message SwitchRfPathRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // State
+  proto.raptor2.common_enums.SwitchRfPath path = 3;
+}
+
+// Request to configure GPIO.
+message GpioRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // GPIO pin
+  proto.raptor2.common_enums.Gpio gpio = 3;
+  // Level
+  proto.raptor2.common_enums.GpioLevel level = 4;
+}
+
+// Request for a drain bias current measurement.
+message PaxMeasureDrainBiasCurrentRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // Transistor
+  proto.raptor2.common_enums.PaxTransistor transistor = 3;
+}
+
+// Result from a drain bias current measurement.
+message PaxMeasureDrainBiasCurrentResponse {
+  // Status of the performed measurement.
+  proto.production.status.Status status = 1;
+  // The measured current [A].
+  double value = 2;
+}
+
+// Request for a gate leakage current measurement.
+message PaxMeasureGateLeakageCurrentRequest {
+  // Test session identifier.
+  proto.production.type.SessionId session = 1;
+  // DUT position, used as identifier in a multi-DUT setup.
+  uint32 dut_position = 2;
+  // Transistor
+  proto.raptor2.common_enums.PaxTransistor transistor = 3;
+}
+
+// Result from a gate leakage current measurement.
+message PaxMeasureGateLeakageCurrentResponse {
+  // Status of the performed measurement.
+  proto.production.status.Status status = 1;
+  // The measured current [A].
+  double value = 2;
+}
+
+// Request to program a device.
+message BpmProgrammingRequest {
+  // Session.
+  proto.production.type.SessionId session_id = 1;
+  // DUT position.
+  uint32 dut_position = 2;
+  // Device.
+  proto.raptor2.common_enums.DeviceType device_type = 3;
+  // Function.
+  string function = 4;
+  // Address in hex formmat, e.g. "0x01".
+  string address = 5; 
+  // Source data.
+  string configuration_data = 6;
+  // Raw PM bus, true if raw PM-bus is used.
+  bool raw_pm_bus = 7;
+}
+
+// Request to set BPM programming/status OK.
+message BpmSetStatusOKRequest {
+  // Session.
+  proto.production.type.SessionId session_id = 1;
+  // DUT position.
+  uint32 dut_position = 2;
+  // Configuration type.
+  proto.raptor2.common_enums.ConfigurationType configuration_type = 3;
+  // Device.
+  proto.raptor2.common_enums.DeviceType device_type = 4;
+  // Raw PM bus, true if raw PM-bus is used.
+  bool raw_pm_bus = 5;
+}
+
+// Request to check that a device is responding on a certain PM-bus address.
+message CheckPmBusAddressRequest {
+  // Session.
+  proto.production.type.SessionId session_id = 1;
+  // DUT position.
+  uint32 dut_position = 2;
+  // Address on PM-bus in hex formmat, e.g. "0x01".
+  string address = 3;
+  // Raw PM bus, true if raw PM-bus is used.
+  bool raw_pm_bus = 4;
+  // Device.
+  proto.raptor2.common_enums.DeviceType device_type = 5; 
+}
+
+// Result from PM-bus adress request.
+message CheckPmBusAddressResponse {
+  // Status of the request.
+  proto.production.status.Status status = 1;
+  // The response. If address is found on PM-bus then return the address in hex formmat, e.g. "0x01", else an error string.
+  string address = 2;
+}

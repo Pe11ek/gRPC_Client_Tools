@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="1597418e-8a50-4688-9f71-4126fba989b6" name="Changes" comment="Initial commit V2.2" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Unit Test" />
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Pe11ek/gRPC_Client_Tools.git",
+    "accountId": "40139c4f-3fc8-4e57-9302-1af87b629361"
+  }
+}]]></component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0000000000008753" />
+      <entry key="M2" value="1.0000016209297644" />
+      <entry key="M5" value="1.0096973894782912" />
+      <entry key="M10" value="1.1943026148068365" />
+      <entry key="M15" value="1.5512595749164584" />
+      <entry key="M30" value="2.6222737381592465" />
+      <entry key="H1" value="3.830140703747297" />
+      <entry key="H2" value="4.799103472527786" />
+      <entry key="H4" value="7.453081158984902" />
+      <entry key="D1" value="74.64651009331196" />
+      <entry key="W1" value="143.98768085093073" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="5.173615937366828E-216" />
+      <entry key="M5" value="9.893254117984126E-87" />
+      <entry key="M10" value="2.028493291448601E-43" />
+      <entry key="M15" value="6.406728930713981E-29" />
+      <entry key="M30" value="2.185696642864717E-14" />
+      <entry key="H1" value="4.147466913447347E-7" />
+      <entry key="H2" value="0.0018179573691930592" />
+      <entry key="H4" value="0.1205392072344977" />
+      <entry key="D1" value="3.97558599084801" />
+      <entry key="W1" value="7.239443340635189" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.44751253546398617" />
+      <entry key="MS500" value="0.851453707748945" />
+      <entry key="S2" value="0.9605948639534766" />
+      <entry key="S5" value="0.9840475946144418" />
+      <entry key="S10" value="0.9919917311220098" />
+      <entry key="S30" value="0.9973234193484352" />
+      <entry key="S60" value="0.9986608129641331" />
+      <entry key="M2" value="0.9993318029973112" />
+      <entry key="M5" value="1.009429174106367" />
+      <entry key="M10" value="1.1941655400295779" />
+      <entry key="M15" value="1.551163521611696" />
+      <entry key="M30" value="2.6222174393616844" />
+      <entry key="H1" value="3.8301077509330135" />
+      <entry key="H2" value="4.800902295721635" />
+      <entry key="H4" value="7.573599052280305" />
+      <entry key="D1" value="78.62202775691705" />
+      <entry key="W1" value="151.2271059754583" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="3EF2pFG0Esxh3s5acz54OvqsHg3" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.PSUController.executor": "Run",
+    "Python.configuration_tab.executor": "Run",
+    "Python.main_gui.executor": "Run",
+    "Python.rpc_registry.executor": "Run",
+    "Python.step_executor.executor": "Run",
+    "Python.test_bench.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "master",
+    "last_opened_file_path": "C:/Users/eeewyix/Downloads/Test_bench_simple",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "vcs.Git"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\eeewyix\Downloads\Test_bench\gRPC_Service" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-c59985aa861c-c2ffad84badb-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.24374.152" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="1597418e-8a50-4688-9f71-4126fba989b6" name="Changes" comment="" />
+      <created>1779760177644</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1779760177644</updated>
+    </task>
+    <task id="LOCAL-00001" summary="Initial commit V2.2">
+      <option name="closed" value="true" />
+      <created>1780469256293</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1780469256293</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Initial commit V2.2" />
+    <option name="LAST_COMMIT_MESSAGE" value="Initial commit V2.2" />
+  </component>
+</project>

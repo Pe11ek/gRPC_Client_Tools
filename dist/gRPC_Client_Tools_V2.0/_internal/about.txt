@@ -1,0 +1,7 @@
+gRPC Client Tools
+
+Version: 2.0
+Updated: 2025-06-02
+Author: EEEWYIX
+
+A tool for gRPC service testing and test case management.
